@@ -19,3 +19,7 @@ update public.use_cases set recommended_tools = array_remove(recommended_tools, 
 update public.use_cases set recommended_tools = array_remove(recommended_tools, 'Babylon AI');
 -- Perspective API: Google shuts it down 31 December 2026.
 update public.use_cases set recommended_tools = array_remove(recommended_tools, 'Perspective API');
+
+-- Software development: recommend Claude Code instead of ChatGPT.
+update public.use_cases set recommended_tools = array_replace(recommended_tools, 'ChatGPT', 'Claude Code')
+  where slug in ('accelereret-softwareudvikling', 'accelerated-software-development');
