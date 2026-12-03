@@ -18,7 +18,8 @@ const categoryLabels = labels(locale, 'toolCategory');
 const badgeLabels = labels(locale, 'toolBadge');
 const categories = buildFacet(tools, (tool) => tool.categories, categoryLabels);
 const badges = buildFacet(tools, (tool) => tool.badges, badgeLabels);
-const sorted = [...tools].sort((a, b) => Number(b.featured) - Number(a.featured) || a.name.localeCompare(b.name, locale));
+// Rows arrive ordered by sort_order (editorial order); the stable sort keeps that order within each group.
+const sorted = [...tools].sort((a, b) => Number(b.featured) - Number(a.featured));
 
 const copy = locale === 'en'
 	? {
