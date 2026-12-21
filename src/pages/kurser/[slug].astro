@@ -1,0 +1,171 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { freeCoursePath, isFreeCourseSlug, sortCourseLessons, type CourseLesson } from '../../lib/learning/free-course';
+import { createServerSupabaseClient } from '../../lib/supabase/server';
+import '../../styles/course-experience.css';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+
+// The site is closed: courses are only reachable through the private demo.
+if (!Astro.locals.demoSite) return Astro.redirect('/', 302);
+
+const { slug } = Astro.params;
+// Only the free starter course has a page. Old course URLs keep pointing at /laer.
+if (!isFreeCourseSlug(slug)) return Astro.redirect('/laer', 301);
+
+const supabase = createServerSupabaseClient(Astro.request, Astro.cookies);
+const { data: course, error: courseError } = await supabase
+	.from('courses')
+	.select('id,title,slug,description,estimated_minutes,price_dkk')
+	.eq('slug', slug)
+	.eq('status', 'published')
+	.maybeSingle();
+
+if (courseError || !course || Number(course.price_dkk) !== 0) {
+	return new Response(null, { status: 404, statusText: 'Kurset blev ikke fundet' });
+}
+
+const { data: modules, error: modulesError } = await supabase
+	.from('course_modules')
+	.select('id,title,description,sort_order,lessons(id,title,slug,estimated_minutes,sort_order)')
+	.eq('course_id', course.id)
+	.order('sort_order');
+
+const sortedModules = (modules ?? []).map((module) => ({
+	...module,
+	lessons: [...module.lessons].sort((a, b) => a.sort_order - b.sort_order),
+}));
+const courseLessons: CourseLesson[] = sortCourseLessons(
+	sortedModules.flatMap((module) =>
+		module.lessons.map((lesson) => ({
+			id: lesson.id,
+			slug: lesson.slug,
+			title: lesson.title,
+			moduleSortOrder: module.sort_order,
+			lessonSortOrder: lesson.sort_order,
+		})),
+	),
+);
+const firstLesson = courseLessons[0] ?? null;
+const outcomes = [
+	'En AI-skabelon, du kan bruge på en rigtig opgave.',
+	'Et enkelt håndværk til at forbedre svar uden lange superprompts.',
+	'Tre kontrolvaner, der beskytter data og troværdighed.',
+];
+const phaseSteps = [
+	{ label: 'Forstå', description: 'Se hvad AI kan' },
+	{ label: 'Afprøv', description: 'Byg din metode' },
+	{ label: 'Forankr', description: 'Brug den ansvarligt' },
+];
+const journeySteps = sortedModules.map((module, index) => phaseSteps[index] ?? { label: `Trin ${index + 1}`, description: module.title });
+---
+
+<SiteLayout
+	title={`${course.title} — LearnAI.nu`}
+	description={course.description ?? 'Praktisk AI-kursus på dansk.'}
+	noindex
+	breadcrumbs={[
+		{ name: 'Forside', url: '/' },
+		{ name: course.title, url: freeCoursePath() },
+	]}
+>
+	<div class="course-experience">
+		<section class="course-experience-hero">
+			<div class="course-experience-rail">
+				<div class="course-experience-copy">
+					<p class="course-experience-kicker">Gratis minikursus</p>
+					<h1>{course.title}</h1>
+					<p class="course-experience-lead">{course.description}</p>
+					<div class="course-experience-meta" aria-label="Kursusinformation">
+						<span>Begynder</span>
+						<span>{course.estimated_minutes ?? '—'} min.</span>
+						<span>{sortedModules.length} moduler</span>
+					</div>
+					<div class="course-outcome-list">
+						<p>Du går herfra med</p>
+						<ul>{outcomes.map((outcome) => <li>{outcome}</li>)}</ul>
+					</div>
+				</div>
+
+				<aside class="course-start-panel" aria-label="Start kurset">
+					<div class="course-start-mark" aria-hidden="true">
+						<span>01</span>
+						<strong>AI<br />i praksis</strong>
+						<small>LearnAI workbook</small>
+					</div>
+					<div class="course-start-content">
+						<p class="course-start-label">Dit forløb</p>
+						<strong>{sortedModules.length} moduler · {courseLessons.length} lektioner</strong>
+						{firstLesson ? (
+							<a class="course-start-action" href={freeCoursePath(firstLesson.slug)}>
+								<span>Start første lektion</span><span aria-hidden="true">→</span>
+							</a>
+						) : <p class="muted-copy">Kurset har endnu ingen lektioner.</p>}
+						<small>Ingen login. Tag lektionerne i dit eget tempo.</small>
+					</div>
+				</aside>
+			</div>
+		</section>
+
+		<section class="course-roadmap" aria-labelledby="course-roadmap-heading">
+			<div class="course-experience-rail">
+				<header class="course-roadmap-heading">
+					<div>
+						<p class="course-experience-kicker">Dit læringsspor</p>
+						<h2 id="course-roadmap-heading">Fra første resultat til en sikker arbejdsvane.</h2>
+					</div>
+					<p>Tag lektionerne i rækkefølge. Hvert trin giver dig noget konkret at afprøve, før du går videre.</p>
+				</header>
+
+				<div class="course-journey" aria-label="Kursets læringstrin">
+					{journeySteps.map((step, index) => (
+						<div class="course-journey-step">
+							<span>{String(index + 1).padStart(2, '0')}</span>
+							<strong>{step.label}</strong>
+							<small>{step.description}</small>
+						</div>
+					))}
+				</div>
+
+				<div class="course-module-list">
+					{modulesError ? (
+						<div class="empty-state">
+							<h2>Indholdet kunne ikke hentes</h2>
+							<p>Prøv at genindlæse siden om et øjeblik.</p>
+						</div>
+					) : sortedModules.map((module, moduleIndex) => {
+						const moduleMinutes = module.lessons.reduce((sum, lesson) => sum + (lesson.estimated_minutes ?? 0), 0);
+						return (
+							<article class="course-module-card">
+								<div class="course-module-index">
+									<span>{String(moduleIndex + 1).padStart(2, '0')}</span>
+									<small>{journeySteps[moduleIndex]?.label}</small>
+								</div>
+								<div class="course-module-content">
+									<p class="course-module-meta">{module.lessons.length} lektioner · {moduleMinutes || '—'} min.</p>
+									<h2>{module.title}</h2>
+									{module.description && <p>{module.description}</p>}
+									<ol class="lesson-list">
+										{module.lessons.map((lesson, lessonIndex) => (
+											<li>
+												<a href={freeCoursePath(lesson.slug)}>
+													<span class="lesson-title">
+														<span class="completion-mark" aria-hidden="true">{`${moduleIndex + 1}.${lessonIndex + 1}`}</span>
+														{lesson.title}
+													</span>
+													<small>{lesson.estimated_minutes ?? '—'} min.</small>
+												</a>
+											</li>
+										))}
+									</ol>
+								</div>
+							</article>
+						);
+					})}
+				</div>
+			</div>
+		</section>
+	</div>
+</SiteLayout>

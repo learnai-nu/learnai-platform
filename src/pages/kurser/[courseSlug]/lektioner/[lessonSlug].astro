@@ -1,0 +1,180 @@
+---
+import SiteLayout from '../../../../layouts/SiteLayout.astro';
+import {
+	freeCoursePath,
+	isFreeCourseSlug,
+	parseLessonBlocks,
+	sortCourseLessons,
+	type CourseLesson,
+} from '../../../../lib/learning/free-course';
+import { createServerSupabaseClient } from '../../../../lib/supabase/server';
+import '../../../../styles/course-experience.css';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
+Astro.response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+
+// The site is closed: lessons are only reachable through the private demo.
+if (!Astro.locals.demoSite) return Astro.redirect('/', 302);
+
+const { courseSlug, lessonSlug } = Astro.params;
+if (!isFreeCourseSlug(courseSlug)) return Astro.redirect('/laer', 301);
+
+const supabase = createServerSupabaseClient(Astro.request, Astro.cookies);
+const { data: course, error: courseError } = await supabase
+	.from('courses')
+	.select('id,title,slug,price_dkk')
+	.eq('slug', courseSlug)
+	.eq('status', 'published')
+	.maybeSingle();
+
+if (courseError || !course || Number(course.price_dkk) !== 0) return new Response(null, { status: 404 });
+
+// RLS (private.can_access_lesson) decides which lessons this request may read.
+const { data: modules, error: modulesError } = await supabase
+	.from('course_modules')
+	.select('id,title,sort_order,lessons(id,title,slug,description,body,estimated_minutes,sort_order)')
+	.eq('course_id', course.id)
+	.order('sort_order');
+
+if (modulesError) return new Response(null, { status: 503, statusText: 'Kursusindholdet kunne ikke hentes' });
+
+const sortedModules = (modules ?? []).map((module) => ({
+	...module,
+	lessons: [...module.lessons].sort((a, b) => a.sort_order - b.sort_order),
+}));
+const currentModuleIndex = sortedModules.findIndex((module) => module.lessons.some((item) => item.slug === lessonSlug));
+const currentModule = sortedModules[currentModuleIndex];
+const lesson = currentModule?.lessons.find((item) => item.slug === lessonSlug);
+
+if (!currentModule || !lesson) return new Response(null, { status: 404 });
+
+const orderedLessons: CourseLesson[] = sortCourseLessons(
+	sortedModules.flatMap((module) =>
+		module.lessons.map((item) => ({
+			id: item.id,
+			slug: item.slug,
+			title: item.title,
+			moduleSortOrder: module.sort_order,
+			lessonSortOrder: item.sort_order,
+		})),
+	),
+);
+const currentIndex = orderedLessons.findIndex((item) => item.id === lesson.id);
+const previousLesson = currentIndex > 0 ? orderedLessons[currentIndex - 1] : null;
+const nextLesson = currentIndex < orderedLessons.length - 1 ? orderedLessons[currentIndex + 1] : null;
+const positionPercent = Math.round(((currentIndex + 1) / orderedLessons.length) * 100);
+const blocks = parseLessonBlocks(lesson.body);
+---
+
+<SiteLayout
+	title={`${lesson.title} — ${course.title}`}
+	description={lesson.description ?? `Lektion i ${course.title}.`}
+	noindex
+	breadcrumbs={[
+		{ name: 'Forside', url: '/' },
+		{ name: course.title, url: freeCoursePath() },
+		{ name: lesson.title, url: freeCoursePath(lesson.slug) },
+	]}
+>
+	<div class="course-lesson-experience">
+		<div class="course-lesson-rail">
+			<div class="course-lesson-shell">
+				<aside class="course-lesson-sidebar">
+					<div class="course-lesson-sidebar-head">
+						<a href={freeCoursePath()}>← Kursusoversigt</a>
+						<p>Modul {String(currentModuleIndex + 1).padStart(2, '0')}</p>
+						<strong>{currentModule.title}</strong>
+					</div>
+					<div class="course-lesson-sidebar-progress">
+						<div class="course-progress-copy">
+							<span>Hvor du er</span>
+							<strong>{currentIndex + 1} / {orderedLessons.length}</strong>
+						</div>
+						<div class="course-progress-track" role="progressbar" aria-label="Placering i kurset" aria-valuemin="0" aria-valuemax="100" aria-valuenow={positionPercent}>
+							<span style={`width: ${positionPercent}%`}></span>
+						</div>
+						<small>Lektion {currentIndex + 1} af {orderedLessons.length}</small>
+					</div>
+				</aside>
+
+				<article class="course-lesson-content">
+					<p class="course-lesson-position">Lektion {currentIndex + 1} / {orderedLessons.length} · {lesson.estimated_minutes ?? '—'} minutter</p>
+					<h1>{lesson.title}</h1>
+					{lesson.description && <p class="lesson-lead">{lesson.description}</p>}
+
+					<div class="lesson-body">
+						{blocks.length ? (
+							blocks.map((block) => {
+								if (block.type === 'heading' && block.text) return <h2>{block.text}</h2>;
+								if (block.type === 'checklist' && block.items?.length) {
+									return <ul class="content-checklist">{block.items.map((item) => <li>{item}</li>)}</ul>;
+								}
+								if (block.type === 'callout' && block.text) return <aside class="content-callout">{block.text}</aside>;
+								if (block.type === 'example' && block.text) {
+									return (
+										<div class="prompt-workbench" data-prompt-workbench>
+											<div class="prompt-workbench-head">
+												<p class="prompt-workbench-label">Prompt-værksted</p>
+												<button class="prompt-copy-button" type="button" data-copy-example>Kopiér prompt</button>
+											</div>
+											<pre class="content-example" data-copy-source><code>{block.text}</code></pre>
+											<p class="prompt-copy-status" data-copy-status aria-live="polite"></p>
+										</div>
+									);
+								}
+								if (block.type === 'paragraph' && block.text) return <p>{block.text}</p>;
+								return null;
+							})
+						) : (
+							<div class="empty-state">
+								<h2>Lektionen er ved at blive gjort klar</h2>
+								<p>Der er endnu ikke tilføjet lektionsindhold.</p>
+							</div>
+						)}
+					</div>
+
+					<nav class="course-lesson-nav" aria-label="Navigér mellem lektioner">
+						{previousLesson ? (
+							<a href={freeCoursePath(previousLesson.slug)}>
+								<span>← Forrige lektion</span>
+								<strong>{currentIndex}. {previousLesson.title}</strong>
+							</a>
+						) : <div class="course-lesson-nav-placeholder" aria-hidden="true"></div>}
+						{nextLesson ? (
+							<a href={freeCoursePath(nextLesson.slug)}>
+								<span>Næste lektion →</span>
+								<strong>{currentIndex + 2}. {nextLesson.title}</strong>
+							</a>
+						) : (
+							<a href={freeCoursePath()}><span>Kurset er gennemført</span><strong>Tilbage til kursusoversigten →</strong></a>
+						)}
+					</nav>
+				</article>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		for (const workbench of document.querySelectorAll<HTMLElement>('[data-prompt-workbench]')) {
+			const button = workbench.querySelector<HTMLButtonElement>('[data-copy-example]');
+			const source = workbench.querySelector<HTMLElement>('[data-copy-source]');
+			const status = workbench.querySelector<HTMLElement>('[data-copy-status]');
+			button?.addEventListener('click', async () => {
+				const prompt = source?.textContent?.trim();
+				if (!prompt || !navigator.clipboard) {
+					if (status) status.textContent = 'Markér teksten og kopiér den manuelt.';
+					return;
+				}
+				try {
+					await navigator.clipboard.writeText(prompt);
+					button.textContent = 'Kopieret';
+					if (status) status.textContent = 'Prompten er kopieret og klar til dit AI-værktøj.';
+					window.setTimeout(() => { button.textContent = 'Kopiér prompt'; }, 2200);
+				} catch {
+					if (status) status.textContent = 'Markér teksten og kopiér den manuelt.';
+				}
+			});
+		}
+	</script>
+</SiteLayout>
