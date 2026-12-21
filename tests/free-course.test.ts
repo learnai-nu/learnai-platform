@@ -90,3 +90,18 @@ describe('demo front page', () => {
 		expect(publicHome).not.toContain('/kurser');
 	});
 });
+
+describe('author copy', () => {
+	const sources = [
+		'../src/pages/om-mig.astro',
+		'../src/components/marketing/HomeAuthor.astro',
+		'../src/lib/navigation/site-nav.ts',
+		'../src/components/marketing/MobileDock.astro',
+	].map((path) => readFileSync(new URL(path, import.meta.url), 'utf8'));
+
+	it('does not describe a current employer or job title', () => {
+		for (const source of sources) {
+			expect(source).not.toMatch(/tekniq|medlemsvirksomhed|ambassad|chef for|forretningsudvikling|til daglig|i dag leder|business development/i);
+		}
+	});
+});

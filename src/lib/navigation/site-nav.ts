@@ -133,7 +133,7 @@ export function navigationForLocale(locale: 'da' | 'en' = 'da') {
  */
 export const siteAuthor = {
 	name: 'Jesper Schneider',
-	role: 'Digital forretningsudvikling & AI-strategi',
+	role: 'Digital forretning & AI',
 	summary: 'Står bag LearnAI og har arbejdet med digital forretning i 25+ år.',
 	/** Personal presentation on LearnAI itself, so readers stay on the site. /om is LearnAI's mission page. */
 	href: '/om-mig',
@@ -142,7 +142,7 @@ export const siteAuthor = {
 	image: '/om/portraet-placeholder.svg',
 	sameAs: ['https://jesperschneider.dk/', 'https://www.linkedin.com/in/jesperschneider/'],
 	/** Credentials rendered as badges and as `hasCredential` in the Person node. */
-	credentials: ['AI-strategi', 'Digital forretningsudvikling', 'E-commerce'],
+	credentials: ['AI i praksis', 'Digital forretning', 'E-commerce'],
 	/** Topical authority signals for the `knowsAbout` property. */
 	knowsAbout: [
 		'Kunstig intelligens',
