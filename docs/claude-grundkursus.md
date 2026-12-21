@@ -107,10 +107,12 @@ Efter kurset kan deltageren:
 | `claude-grundkursus-case.md` | Standardcasen Fællesorganisationen Nord |
 | `claude-grundkursus-changelog-review.md` | Changelog-gennemgang 21. december 2026 |
 | `claude-grundkursus-modul-1.md` … `-modul-8.md` | Fuldt lektionsindhold, ét dokument per modul |
+| `claude-grundkursus-casedata/` | Casens eksempeldata som kildetekst, med README |
 
-**Status: alle otte moduler har fuldt lektionsindhold** — 35 lektioner, ca. 250 minutter fordelt som
+**Status: alle otte moduler har fuldt lektionsindhold, og casens eksempeldata er skrevet** — 35 lektioner, ca. 250 minutter fordelt som
 25, 35, 25, 46, 30, 30, 30 og 31 minutter. Mangler før produktion: casens eksempeldata,
-fagredaktionel gennemgang, faktatjek af modul 6 og videooptagelser.
+fagredaktionel gennemgang, faktatjek af modul 6, konvertering af casedata til
+rigtige filformater og videooptagelser.
 
 ## Standardcase
 
@@ -446,7 +448,9 @@ sig med tekst i version 1.
 - [ ] Alternativøvelser skrevet til hver planafhængig lektion
 - [ ] Casens tal og betegnelser er konsistente på tværs af alle moduler, videoer og quizspørgsmål
 - [ ] Navnet "Fællesorganisationen Nord" tjekket mod CVR og almindelig søgning
-- [ ] Casens eksempeldata produceret og tilgængelige som download
+- [x] Casens eksempeldata skrevet som kildetekst i `docs/claude-grundkursus-casedata/`
+- [ ] Casedata konverteret til PDF, Word, Excel og samlet zip-arkiv
+- [ ] Casedata gennemlæst for utilsigtede ligheder med rigtige personer og organisationer
 - [ ] Alle fire faktatjek-bokse i modul 6 udfyldt, dateret og fagredaktionelt godkendt
 - [ ] AI-forordningens anvendelsesdatoer slået op på udgivelsesdagen, ikke gengivet fra ældre materiale
 - [ ] Udsagn om krav til AI-kompetence gengivet konservativt og dokumenteret

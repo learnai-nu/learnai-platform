@@ -61,11 +61,19 @@ Den opdeling er bevidst:
 Hvor en øvelse kræver data, deltageren ikke har, skal der ligge et **datasæt fra casen** at falde
 tilbage på — for eksempel de 20 anonymiserede eksempelhenvendelser til eval-øvelsen i 7.3.
 
+## Eksempeldata
+
+Kildeteksterne ligger i `docs/claude-grundkursus-casedata/`. Se mappens README for, hvilken fil der
+bruges i hvilken lektion, og hvilke pædagogiske fælder der er indbygget med vilje.
+
 ## Produktionskrav
 
 - Alle skærmoptagelser bruger casens data. Intet ægte materiale, ingen rigtige navne
-- Eksempeldata produceres én gang og genbruges: referater, henvendelser, politikken, infobrevet
-- Disse filer skal kunne downloades af deltageren, så øvelserne kan gennemføres uden egne data
+- Eksempeldata er produceret én gang og genbruges på tværs af moduler
+- Filerne skal konverteres til de formater, deltageren møder i virkeligheden — politikken som PDF,
+  referatet som Word, tallene som både CSV og Excel
+- Alle filer skal kunne hentes samlet som ét zip-arkiv fra kursets første lektion, og enkeltvis fra
+  de lektioner, der bruger dem
 
 ## Redaktionel note
 
