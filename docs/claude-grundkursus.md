@@ -45,7 +45,7 @@ sprog, kontekst og jura, ikke på at skjule alternativet.
 - Slug: `claude-grundkursus`
 - Niveau: begynder – ingen teknisk baggrund
 - Pris: 299 kr. normalpris, 199 kr. intropris (bekræftes redaktionelt)
-- Varighed: ca. 210 minutter, 8 moduler, 22 lektioner
+- Varighed: ca. 222 minutter, 8 moduler, 24 lektioner
 - Format: skærmoptaget video i hver lektion (2-5 min) plus tekst og én øvelse, eget tempo
 - Certifikat: LearnAI.nu-certifikat ved gennemført forløb og bestået quiz
 - Quiz: 12 scenariebaserede spørgsmål, 70 procent for at bestå, ubegrænsede forsøg
@@ -189,7 +189,7 @@ Claude Code, Claude i Slack, Claude i Microsoft 365 og Claude i Chrome som selvs
 **Claude Design er ikke længere en selvstændig indgang** — det blev flyttet ind i Claude, og
 `claude.ai/design` lukkede 14. december 2026. Dybden ligger i 8.4.
 
-### Modul 4 – Giv Claude struktur og hukommelse (40 min)
+### Modul 4 – Giv Claude struktur og hukommelse (46 min)
 
 | Lektion | Indhold | Øvelse |
 |---|---|---|
@@ -198,6 +198,7 @@ Claude Code, Claude i Slack, Claude i Microsoft 365 og Claude i Chrome som selvs
 | 4.3 | Claude-formater, artifacts og almindelige filer – tre ting, ikke to | Lav din opgave som Claude Doc og som artifact |
 | 4.4 | Skills: genbrugelige instruktioner. De indbyggede til Office-filer og dine egne | Planlæg en skill til kursets opgave |
 | 4.5 | Hukommelse og personlige præferencer | Sæt dine præferencer og gennemse hvad Claude husker |
+| 4.6 | Claude Sheets: tal du kan arbejde videre i | Lav et overblik, du kan føre videre næste måned |
 
 **Tre præciseringer, der skal stå eksplicit, fordi de forvirrer alle nye brugere:**
 
@@ -265,20 +266,38 @@ Først når den klarer de kendte eksempler, stoler du på den med nye.
 Det er den eneste teknik i kurset, der giver deltageren et *målbart* grundlag for tillid i stedet
 for en fornemmelse. Den hører hjemme i quizzen.
 
-### Modul 8 – Fra kursus til hverdag (25 min)
+### Modul 8 – Fra kursus til hverdag (31 min)
 
 | Lektion | Indhold | Øvelse |
 |---|---|---|
 | 8.1 | Claude i din rolle: fire gennemgåede eksempler | Vælg det tætteste på dit eget arbejde |
-| 8.2 | Vælg én opgave til denne uge, og tre til den næste måned | 3-opgavers plan med forventet tidsbesparelse |
-| 8.3 | Del med kollegerne – prompts, projekter og skills som fælles ejendom | Skriv én prompt til teamets bibliotek |
-| 8.4 | De andre indgange: Claude Code, Slack, Microsoft 365, Chrome, Apple Watch | Vælg næste skridt |
+| 8.2 | Tal i stedet for at skrive: diktering og stemme | Diktér en opgave i stedet for at taste den |
+| 8.3 | Vælg én opgave til denne uge, og tre til den næste måned | 3-opgavers plan med forventet tidsbesparelse |
+| 8.4 | Del med kollegerne – prompts, projekter og skills som fælles ejendom | Skriv én prompt til teamets bibliotek |
+| 8.5 | De andre indgange: Claude Code, Slack, Microsoft 365, Chrome, Apple Watch | Vælg næste skridt |
 
 8.1 skal dække fire roller valgt efter LearnAI's kundegrundlag. Forslag: administration, salg og
 marketing, projektledelse, faglig specialist. Hver rolle får to til tre konkrete opgaver, ikke en
 liste af muligheder.
 
-8.2 låner Claude 101's bedste afslutning: **vælg én tilbagevendende opgave og prøv den i denne uge.**
+**8.2 er tilføjet 21. december 2026** efter changelog-gennemgangen. Begrundelse: diktering er
+formentlig den største enkeltstående tidsbesparelse for administrativt arbejde i hele kurset, og
+stemmeunderstøttelsen blev markant bedre i december — stemmetilstand kan nu oprette og opdatere
+dokumenter, slides og regneark, diktering virker i andre programmer på Mac, Windows og Linux, og
+flere sprog er tilgængelige på alle planer.
+
+Lektionen skal dække:
+
+- At tale er tre til fire gange hurtigere end at taste, og at en dikteret prompt må godt være rodet
+  — Claude rydder op i den
+- Diktering direkte i Claude, og diktering ind i andre programmer
+- Hvornår det ikke duer: åbent kontor, fortrolige oplysninger, støj
+- Den praktiske vane: diktér råmaterialet, ret i skrift
+
+Funktionerne er nye og delvist i beta. Lektionen skal verificeres umiddelbart før optagelse, og
+sprogunderstøttelsen for dansk skal testes eksplicit — ikke antages.
+
+8.3 låner Claude 101's bedste afslutning: **vælg én tilbagevendende opgave og prøv den i denne uge.**
 En opgave gennemført slår ti planlagte.
 
 Afslutning: quiz, LearnAI.nu-certifikat og henvisning videre – til LearnAI's betalte forløb og til
@@ -303,11 +322,12 @@ kursus stadig ser sådan ud.
 | 9. Enterprise search | Kort, plan-gated | 5.4, forudsætningstabel |
 | 10. Research | Ja | 5.3, 5.4 |
 | 11. Use cases by role | Ja | 8.1 |
-| 12. Other ways to work with Claude | Overblik | 3.3, 8.4 |
-| 13. What's next | Ja | 8.2, 8.4 |
+| 12. Other ways to work with Claude | Overblik | 3.3, 8.5 |
+| 13. What's next | Ja | 8.3, 8.5 |
 | **GDPR og dansk jura** | **Kun hos os** | Modul 6 |
 | **Kontrolvaner og stopliste** | **Kun hos os** | 7.1, 7.2, 7.4 |
-| **Implementeringsplan** | **Kun hos os** | 8.2, 8.3 |
+| **Implementeringsplan** | **Kun hos os** | 8.3, 8.4 |
+| **Diktering og stemme** | **Kun hos os** | 8.2 |
 
 ### Hvad vi bevidst gør anderledes
 
@@ -379,10 +399,6 @@ sig med tekst i version 1.
 - [ ] Hvem producerer casens eksempeldata (referater, henvendelser, politik, infobrev)?
 - [ ] Hvem optager og redigerer videoerne, og hvornår?
 - [ ] Certifikatets visuelle design og verifikations-URL.
-- [ ] Skal diktering og stemmestyring have en egen lektion i modul 8? Anbefaling: ja — det er en af
-      de største tidsbesparelser for administrativt arbejde.
-- [ ] Skal Claude Docs og Claude Sheets have mere end en omtale i 4.3? Anbefaling: en kort lektion
-      4.6, fordi målgruppen er administrativ.
 - [ ] Opdateringskadence. **Anbefaling ændret til hver sjette uge.** Tre måneder gav fire ødelagte
       kernebegreber i et kursus, der ikke engang er udgivet endnu.
 
@@ -392,6 +408,8 @@ sig med tekst i version 1.
 - [ ] Alle prompts testet på aktuel Claude-model
 - [ ] Produktnavne og funktioner kontrolleret mod Anthropics dokumentation med dato
 - [ ] `claude.com/changelog` gennemgået inden for de seneste seks uger før publicering
+- [ ] Dansk diktering testet i praksis før lektion 8.2 optages
+- [ ] Claude Sheets testet umiddelbart før 4.6 optages — funktionen blev GA 17. december 2026
 - [ ] Research, virksomhedssøgning og personlige præferencer verificeret mod dokumentationen —
       de har ingen poster i changeloggen og kan ikke tjekkes der
 - [ ] Tabellen over planafhængige funktioner verificeret mod live produkt

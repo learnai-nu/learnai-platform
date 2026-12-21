@@ -184,12 +184,14 @@ Rettes nu:
 - [x] Modul 8.4: Design fjernes som selvstændig indgang
 - [x] Dækningstabellen mod Claude 101 markeres som bygget på et tre måneder gammelt grundlag
 
-Besluttes af redaktionen:
+Besluttet 21. december 2026:
 
-- [ ] Skal diktering og stemme have en egen lektion i modul 8? Anbefaling: ja
-- [ ] Skal Claude Docs og Claude Sheets have mere end en omtale i 4.3? Anbefaling: en kort lektion
-      4.6, fordi målgruppen er administrativ og regneark er deres hverdag
-- [ ] Skal kurset nævne Claude Duet? Anbefaling: kun som én linje i 8.4
+- [x] Diktering og stemme får en egen lektion. Tilføjet som **8.2**, og modul 8's øvrige lektioner
+      er rykket et nummer ned
+- [x] Claude Sheets får en kort lektion. Tilføjet som **4.6** med fuldt lektionsindhold
+- [ ] Skal kurset nævne Claude Duet? Anbefaling: kun som én linje i 8.5
+
+Kurset er dermed 24 lektioner og ca. 222 minutter.
 
 Processændring:
 

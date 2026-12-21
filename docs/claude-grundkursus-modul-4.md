@@ -5,12 +5,12 @@ Bruger standardcasen i `docs/claude-grundkursus-case.md`.
 
 **Opdateret 21. december 2026** efter changelog-gennemgang, se
 `docs/claude-grundkursus-changelog-review.md`. Ændret siden udkast 1: 4.3 skelner nu mellem tre
-kategorier i stedet for to, navigationen i 4.4 peger på den samlede Plugins-side, og 4.5 nævner det
-fælles bibliotek.
+kategorier i stedet for to, navigationen i 4.4 peger på den samlede Plugins-side, 4.5 nævner det
+fælles bibliotek, og 4.6 om Claude Sheets er ny.
 
 **Modulets løfte:** deltageren holder op med at skrive den samme kontekst forfra hver gang.
 
-**Varighed:** 40 minutter. Fem lektioner. Video i alle fem.
+**Varighed:** 46 minutter. Seks lektioner. Video i alle seks.
 
 **Forudsætning:** deltageren har en kontekstblok fra 2.2 og en fungerende prompt fra modul 2.
 
@@ -429,6 +429,80 @@ Det spørgsmål er indgangen til modul 6.
 
 ---
 
+## Lektion 4.6 – Claude Sheets: tal du kan arbejde videre i
+
+**Varighed:** 6 min. Video: 3 min.
+
+### Læringsmål
+
+Efter lektionen kan deltageren få Claude til at lave et regneark, der kan redigeres og deles, og
+afgøre hvornår det slår en Excel-fil.
+
+### Brødtekst
+
+Administrativt arbejde er fuld af tal, der skal holdes ved lige: et overblik over henvendelser, et
+lille budget, en liste over hvem der mangler at svare.
+
+Et **Claude Sheet** er et regneark inde i Claude. Du kan rette i det, bede Claude om at regne videre
+på det, og dele det med en kollega. Det er det tredje af Claude-formaterne fra 4.3 — og for en
+administrativ rolle er det sandsynligvis det, du får mest ud af.
+
+**Hvornår Claude Sheets, og hvornår Excel?**
+
+| Situation | Vælg |
+|---|---|
+| Du skal selv holde et overblik ved lige over tid | Claude Sheet |
+| Du og en kollega skal rette i det samme | Claude Sheet |
+| Du vil kunne spørge Claude om tallene undervejs | Claude Sheet |
+| Det skal sendes til en ekstern part | Excel-fil |
+| Det skal ind i et system, der kræver .xlsx | Excel-fil |
+| Jeres økonomifunktion arbejder videre i det | Excel-fil |
+
+Grundreglen fra 4.3 holder: **skal du arbejde videre i det, bliver det i Claude. Skal det ud af
+huset, bliver det en fil.**
+
+### Fra casen
+
+Du vil have et overblik over fællespostkassens 60 ugentlige henvendelser: hvor mange af hver
+kategori, hvor mange der mangler svar, og hvordan det udvikler sig måned for måned.
+
+> Lav et Claude Sheet med et overblik over henvendelser per måned. Kolonner: måned, kategori, antal,
+> antal ubesvarede. Læg en totalrække nederst. Udfyld de tre seneste måneder med tallene fra det
+> vedhæftede, og lad resten stå tomt, så jeg kan føre det videre.
+
+Den sidste sætning er pointen. Du beder ikke om en rapport. Du beder om et **værktøj**, du kan
+bruge igen næste måned.
+
+### To ting, det er værd at vide
+
+**1. Du kan spørge til tallene.** "Hvilken kategori er vokset mest siden september?" Du behøver ikke
+bygge en formel for at få svaret — men se 7.1, hvis tallet skal bruges til noget.
+
+**2. Kontrollér beregninger.** Et regneark ser autoritativt ud. Det er den samme sprogmodel, der har
+fyldt det ud. Kører du tal, nogen skal handle på, hører kontrolvanerne fra modul 7 til her.
+
+### Videomanus (3 min)
+
+1. Bed om overbliksarket fra casen som et Claude Sheet. Vis at det åbner redigerbart
+2. Ret en celle i hånden. Vis at den bliver stående
+3. Stil et spørgsmål til tallene: "hvilken kategori fylder mest?"
+4. Bed til sidst om det samme som en Excel-fil, og sig hvornår man vælger hvad
+
+### Øvelse
+
+Lav et Claude Sheet til noget, du i dag holder styr på i hovedet eller i en mail.
+
+Krav: det skal kunne føres videre næste måned. Bed derfor eksplicit om, at strukturen er der, men at
+kun de kendte perioder er udfyldt.
+
+Ret mindst én celle manuelt bagefter, så du ved, at du kan.
+
+### Refleksion
+
+Hvilket overblik har du, som i dag kun findes i din egen hukommelse?
+
+---
+
 ## Quizspørgsmål fra modul 4
 
 **1.** Du skriver den samme kontekst ind forfra i hver ny samtale om det samme arbejdsområde. Hvad
@@ -477,6 +551,15 @@ for at den forkerte kilde hentes frem.*
 *Forklaring: en skill er instruktioner, Claude følger. Samme vurdering som en makro fra en ukendt
 afsender.*
 
+**6.** Du skal sende et budgetoverblik til jeres eksterne revisor. Hvad beder du om?
+- a) Et Claude Sheet og deler linket
+- b) En Excel-fil ✔
+- c) Et artifact
+- d) En tabel i svaret, du kopierer ind i en mail
+
+*Forklaring: skal det ud af huset eller ind i andres systemer, bliver det en fil. Claude-formaterne
+er til det, I selv arbejder videre i.*
+
 ---
 
 ## Redaktionelle noter
@@ -490,8 +573,9 @@ afsender.*
   `docs/claude-grundkursus-changelog-review.md`.
 - Claude Sheets og Whiteboards blev GA 17. december 2026 og er de nyeste elementer i kurset. Tjek
   dem umiddelbart før optagelse.
-- Overvej en kort lektion 4.6 om Claude Sheets. Målgruppen er administrativ, og regneark er deres
-  hverdag — det er sandsynligvis modulets mest efterspurgte emne. Beslutning mangler.
+- Lektion 4.6 om Claude Sheets er tilføjet efter redaktionel beslutning 21. december 2026.
+- 4.6 forudsætter, at casens eksempeldata indeholder henvendelsestal for tre måneder. Det skal
+  produceres sammen med de øvrige casefiler.
 - **Modulet er kursets tungeste, og 4.4 om skills er den lektion, der vil koste flest deltagere.**
   Overvej at gøre skills valgfri fordybelse, hvis brugertest viser frafald. Kurset skal kunne stå
   uden 4.4.
