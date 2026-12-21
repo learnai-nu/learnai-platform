@@ -1,0 +1,81 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import {
+	FREE_COURSE_SLUG,
+	freeCoursePath,
+	isFreeCourseSlug,
+	parseLessonBlocks,
+	sortCourseLessons,
+} from '../src/lib/learning/free-course';
+
+const coursePage = readFileSync(new URL('../src/pages/kurser/[slug].astro', import.meta.url), 'utf8');
+const lessonPage = readFileSync(
+	new URL('../src/pages/kurser/[courseSlug]/lektioner/[lessonSlug].astro', import.meta.url),
+	'utf8',
+);
+const styles = readFileSync(new URL('../src/styles/course-experience.css', import.meta.url), 'utf8');
+
+describe('free course routes', () => {
+	it('only allows the free starter course', () => {
+		expect(isFreeCourseSlug(FREE_COURSE_SLUG)).toBe(true);
+		expect(isFreeCourseSlug('ai-for-ledere')).toBe(false);
+		expect(isFreeCourseSlug('ai-i-arbejdet')).toBe(false);
+		expect(isFreeCourseSlug(undefined)).toBe(false);
+		expect(freeCoursePath()).toBe('/kurser/ai-i-praksis-dit-foerste-kursus');
+		expect(freeCoursePath('start')).toBe('/kurser/ai-i-praksis-dit-foerste-kursus/lektioner/start');
+	});
+
+	it('keeps both pages behind the private demo and limited to a free, published course', () => {
+		for (const page of [coursePage, lessonPage]) {
+			expect(page).toContain("if (!Astro.locals.demoSite) return Astro.redirect('/', 302);");
+			expect(page).toContain('isFreeCourseSlug');
+			expect(page).toContain(".eq('status', 'published')");
+			expect(page).toContain('Number(course.price_dkk) !== 0');
+			expect(page).toContain('noindex');
+			expect(page).toContain('createServerSupabaseClient');
+			expect(page).not.toContain('SERVICE_ROLE');
+		}
+	});
+
+	it('contains no sales, pricing or business copy', () => {
+		for (const source of [coursePage, lessonPage, styles]) {
+			expect(source).not.toMatch(/tekniq|ambassad|medlemsvirksomhed|venteliste|waitlist|intropris|ai-i-arbejdet|ai-for-ledere|formatPrice|course-intro-offer|challenge-coach/i);
+		}
+	});
+
+	it('keeps the copyable prompt workbench with a manual fallback', () => {
+		expect(lessonPage).toContain('data-prompt-workbench');
+		expect(lessonPage).toContain('navigator.clipboard.writeText(prompt)');
+		expect(lessonPage).toContain('Markér teksten og kopiér den manuelt.');
+		expect(lessonPage).toContain('aria-label="Navigér mellem lektioner"');
+	});
+});
+
+describe('lesson helpers', () => {
+	it('sorts lessons by module and lesson order', () => {
+		const sorted = sortCourseLessons([
+			{ id: 'c', slug: 'c', title: 'C', moduleSortOrder: 20, lessonSortOrder: 10 },
+			{ id: 'b', slug: 'b', title: 'B', moduleSortOrder: 10, lessonSortOrder: 20 },
+			{ id: 'a', slug: 'a', title: 'A', moduleSortOrder: 10, lessonSortOrder: 10 },
+		]);
+		expect(sorted.map((lesson) => lesson.id)).toEqual(['a', 'b', 'c']);
+	});
+
+	it('drops call-to-action and unknown blocks from lesson bodies', () => {
+		const blocks = parseLessonBlocks({
+			blocks: [
+				{ type: 'paragraph', text: 'Hej' },
+				{ type: 'cta', title: 'Køb', text: 'Køb kurset', href: '/kurser/ai-i-arbejdet', label: 'Køb' },
+				{ type: 'checklist', items: ['a', 2, 'b'] },
+				{ type: 'script', text: 'x' },
+				null,
+			],
+		});
+		expect(blocks).toEqual([
+			{ type: 'paragraph', text: 'Hej', items: undefined },
+			{ type: 'checklist', text: undefined, items: ['a', 'b'] },
+		]);
+		expect(parseLessonBlocks(null)).toEqual([]);
+		expect(parseLessonBlocks({ blocks: 'nope' })).toEqual([]);
+	});
+});
