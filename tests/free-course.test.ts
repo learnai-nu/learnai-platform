@@ -79,3 +79,29 @@ describe('lesson helpers', () => {
 		expect(parseLessonBlocks({ blocks: 'nope' })).toEqual([]);
 	});
 });
+
+describe('demo front page', () => {
+	const demoHome = readFileSync(new URL('../src/pages/demo-site/index.astro', import.meta.url), 'utf8');
+	const publicHome = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+
+	it('links to the free course inside the private demo only', () => {
+		expect(demoHome).toContain('href={`/demo-site${freeCoursePath()}`}');
+		expect(demoHome).not.toMatch(/ai-for-ledere|ai-i-arbejdet|pris|venteliste/i);
+		expect(publicHome).not.toContain('/kurser');
+	});
+});
+
+describe('author copy', () => {
+	const sources = [
+		'../src/pages/om-mig.astro',
+		'../src/components/marketing/HomeAuthor.astro',
+		'../src/lib/navigation/site-nav.ts',
+		'../src/components/marketing/MobileDock.astro',
+	].map((path) => readFileSync(new URL(path, import.meta.url), 'utf8'));
+
+	it('does not describe a current employer or job title', () => {
+		for (const source of sources) {
+			expect(source).not.toMatch(/tekniq|medlemsvirksomhed|ambassad|chef for|forretningsudvikling|til daglig|i dag leder|business development/i);
+		}
+	});
+});
