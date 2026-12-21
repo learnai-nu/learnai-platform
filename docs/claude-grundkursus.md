@@ -16,6 +16,10 @@ videoerne er ikke optaget, og kurset er ikke klar til publicering.
 
 ## Kilde og afgrænsning
 
+**Opdateret 21. december 2026 efter gennemgang af `claude.com/changelog`. Se
+`docs/claude-grundkursus-changelog-review.md`.** Hvor denne fil og den oprindelige Claude
+101-researchoversigt fra 15. september er uenige, gælder changelog-reviewet.
+
 Kursets opbygning er dækningstjekket mod Anthropics eget **Claude 101** (13 lektioner, ca. 2,5 timer,
 engelsk, gratis) via en intern researchoversigt fra 15. september 2026. Researchoversigten er en
 struktureret opsummering, ikke en ordret gengivelse, og den ligger bevidst uden for dette repo.
@@ -58,11 +62,17 @@ sprog, kontekst og jura, ikke på at skjule alternativet.
 
 | Funktion | Krav | Konsekvens for øvelsen |
 |---|---|---|
-| Cowork | Pro, Max, Team eller Enterprise | Demonstreres på video, ingen hands-on på gratisplan |
+| Uddelegering af flertrinsopgaver | Betalt plan (Pro, Max, Ultra, Team, Enterprise) | Demonstreres på video, ingen hands-on på gratisplan |
 | Søgning i virksomhedens viden | Team eller Enterprise, admin skal aktivere | Kun video og beslutningsøvelse |
-| Claude i Chrome | Ikke på gratisplan. Enterprise som udgangspunkt slået fra | Kun omtale |
-| Udvidet kontekstvindue | Pro, Max, Team, Enterprise | Nævnes, ingen øvelse |
-| Skills | Kræver kodeudførelse og filoprettelse slået til. Enterprise kræver ejer-godkendelse | Alternativ: forstå og planlæg en skill uden at oprette den |
+| Claude i Chrome | Alle betalte planer | Kun omtale |
+| Claude Docs, Slides og Design | Alle planer, også gratis | Fuld hands-on |
+| Claude Sheets og Whiteboards | Alle planer | Hands-on, men nye – tjek før optagelse |
+| Udvidet kontekstvindue | Betalte planer | Nævnes, ingen øvelse |
+| Skills | Slås til på Plugins-siden. Enterprise kræver ejer-godkendelse | Alternativ: forstå og planlæg en skill uden at oprette den |
+| Microsoft 365 (Outlook, OneDrive) | Privat konto virker på gratisplanen | Kun omtale |
+
+**Planen "Max 20x" hedder nu Ultra** (30. oktober 2026). Samme pris, automatisk flyttet. Alle
+plannævnelser i lektionsteksten skal bruge rækken gratis, Pro, Max, Ultra, Team, Enterprise.
 
 Denne tabel er den enkeltstørste kilde til supporthenvendelser, hvis den ikke er præcis. Den skal
 verificeres mod live produkt umiddelbart før publicering.
@@ -150,7 +160,15 @@ er kørt af sporet.
 |---|---|---|
 | 3.1 | Tre former: tur for tur, uddelegering, byggeri | Kortlæg tre af dine opgaver |
 | 3.2 | Uddelegering i praksis: flertrinsopgaver, planlagte opgaver, arbejde på tværs af værktøjer | Find en opgave der egentlig er en uddelegering |
-| 3.3 | Modelvalg og udvidet tænkning | Kør samme opgave med og uden udvidet tænkning |
+| 3.3 | Modelvalg, udvidet tænkning – og når Claude vælger selv | Kør samme opgave med og uden udvidet tænkning |
+
+**Vigtigt efter 16. september 2026:** de tre arbejdsformer må **ikke** undervises som tre faner i
+skrivebordsappen. Cowork og chat blev slået sammen til ét Claude, og uddelegering er nu en måde at
+bruge den samme samtale på — ikke et andet produkt. Formerne er stadig tre, men de er mentale
+modeller, ikke steder i brugerfladen.
+
+Det er didaktisk en bedre historie, end den vi havde. Men enhver skærmoptagelse, der viser en
+selvstændig Cowork-fane, er forældet, før den er optaget.
 
 Refleksionsspørgsmålet fra 3.2 er stærkt nok til at være øvelsen: *hvilke af dine hidtidige samtaler
 var i virkeligheden uddelegeringer forklædt som chat?*
@@ -159,9 +177,17 @@ Modelvalg undervises i **roller, ikke versionsnumre**: en hverdagsmodel som stan
 model til komplekse opgaver. Versionsnavne ændrer sig og må ikke bindes ind i lektionsteksten.
 Nævn at modelskift starter en ny samtale.
 
+Beslutningen er bekræftet af virkeligheden: fem modelnavne skiftede mellem september og december
+2026. Havde teksten nævnt en konkret version, var den forældet efter otte uger.
+
+3.3 skal desuden nævne, at nogle deltagere **slet ikke har en modelvælger**. Enterprise-
+administratorer kan slå en model router til, som selv vælger model og effort-niveau for hver ny
+chat. Det er ikke en fejl, og deltageren skal ikke lede efter knappen.
+
 Her hører også et kort overblik over Claudes flader: web, desktop og mobil som ét produkt, og
-Claude Code, Claude i Slack, Claude Design, Claude i Microsoft 365 og Claude i Chrome som
-selvstændige indgange. Dybden ligger i 8.4.
+Claude Code, Claude i Slack, Claude i Microsoft 365 og Claude i Chrome som selvstændige indgange.
+**Claude Design er ikke længere en selvstændig indgang** — det blev flyttet ind i Claude, og
+`claude.ai/design` lukkede 14. december 2026. Dybden ligger i 8.4.
 
 ### Modul 4 – Giv Claude struktur og hukommelse (40 min)
 
@@ -169,14 +195,16 @@ selvstændige indgange. Dybden ligger i 8.4.
 |---|---|---|
 | 4.1 | Projects: eget arbejdsrum med egen historik, viden og instruktioner | Opret et projekt til kursets opgave |
 | 4.2 | Videnbasen: hvilke filer, hvilke navne, hvor meget | Læg tre dokumenter ind og henvis til dem ved navn |
-| 4.3 | Artifacts: dokumenter, kode, websider, diagrammer – og hvad der *ikke* er et artifact | Lav din opgave som artifact og redigér den |
+| 4.3 | Claude-formater, artifacts og almindelige filer – tre ting, ikke to | Lav din opgave som Claude Doc og som artifact |
 | 4.4 | Skills: genbrugelige instruktioner. De indbyggede til Office-filer og dine egne | Planlæg en skill til kursets opgave |
 | 4.5 | Hukommelse og personlige præferencer | Sæt dine præferencer og gennemse hvad Claude husker |
 
 **Tre præciseringer, der skal stå eksplicit, fordi de forvirrer alle nye brugere:**
 
-1. Word, Excel, PowerPoint og PDF er *ikke* artifacts. De oprettes som filer, du henter ned.
-   Artifacts er dokumenter, kode, websider, diagrammer og små værktøjer i vinduet ved siden af.
+1. Der er **tre** kategorier, ikke to. **Claude-formater** (Claude Docs, Sheets, Slides,
+   Whiteboards) bor i Claude og kan redigeres og deles. **Artifacts** er diagrammer, kode, websider
+   og små værktøjer i vinduet ved siden af samtalen. **Office-filer** (.docx, .xlsx, .pptx, .pdf)
+   lander i din downloadmappe. Docs, Slides og Design findes på alle planer, også gratis.
 2. **Projects er viden. Skills er proces.** Projektet er videnhubben. Skillen er fremgangsmåden.
    Samme distinktion, to helt forskellige værktøjer.
 3. Man kan bede eksplicit om "lav det som et artifact", hvis Claude ikke selv gør det.
@@ -244,7 +272,7 @@ for en fornemmelse. Den hører hjemme i quizzen.
 | 8.1 | Claude i din rolle: fire gennemgåede eksempler | Vælg det tætteste på dit eget arbejde |
 | 8.2 | Vælg én opgave til denne uge, og tre til den næste måned | 3-opgavers plan med forventet tidsbesparelse |
 | 8.3 | Del med kollegerne – prompts, projekter og skills som fælles ejendom | Skriv én prompt til teamets bibliotek |
-| 8.4 | De andre indgange: Claude Code, Slack, Design, Microsoft 365, Chrome | Vælg næste skridt |
+| 8.4 | De andre indgange: Claude Code, Slack, Microsoft 365, Chrome, Apple Watch | Vælg næste skridt |
 
 8.1 skal dække fire roller valgt efter LearnAI's kundegrundlag. Forslag: administration, salg og
 marketing, projektledelse, faglig specialist. Hver rolle får to til tre konkrete opgaver, ikke en
@@ -257,6 +285,10 @@ Afslutning: quiz, LearnAI.nu-certifikat og henvisning videre – til LearnAI's b
 Anthropics egne gratiskurser for dem, der vil mod Claude Code, API og MCP.
 
 ## Dækning mod Claude 101
+
+**Bemærk:** denne tabel er bygget på en researchoversigt fra 15. september 2026. Claude 101's egne
+lektioner kan være ændret siden. Tabellen viser, at vi ikke mangler emner — ikke at Anthropics
+kursus stadig ser sådan ud.
 
 | Lektion i Claude 101 | Dækkes hos os | Hvor |
 |---|---|---|
@@ -347,13 +379,21 @@ sig med tekst i version 1.
 - [ ] Hvem producerer casens eksempeldata (referater, henvendelser, politik, infobrev)?
 - [ ] Hvem optager og redigerer videoerne, og hvornår?
 - [ ] Certifikatets visuelle design og verifikations-URL.
-- [ ] Opdateringskadence. Forslag: kvartalsvist review af produktnavne, planregler og skærmbilleder.
+- [ ] Skal diktering og stemmestyring have en egen lektion i modul 8? Anbefaling: ja — det er en af
+      de største tidsbesparelser for administrativt arbejde.
+- [ ] Skal Claude Docs og Claude Sheets have mere end en omtale i 4.3? Anbefaling: en kort lektion
+      4.6, fordi målgruppen er administrativ.
+- [ ] Opdateringskadence. **Anbefaling ændret til hver sjette uge.** Tre måneder gav fire ødelagte
+      kernebegreber i et kursus, der ikke engang er udgivet endnu.
 
 ## Publiceringsport
 
 - [ ] Alle 22 lektioner gennemlæst af dansk fagredaktør
 - [ ] Alle prompts testet på aktuel Claude-model
 - [ ] Produktnavne og funktioner kontrolleret mod Anthropics dokumentation med dato
+- [ ] `claude.com/changelog` gennemgået inden for de seneste seks uger før publicering
+- [ ] Research, virksomhedssøgning og personlige præferencer verificeret mod dokumentationen —
+      de har ingen poster i changeloggen og kan ikke tjekkes der
 - [ ] Tabellen over planafhængige funktioner verificeret mod live produkt
 - [ ] Alternativøvelser skrevet til hver planafhængig lektion
 - [ ] Casens tal og betegnelser er konsistente på tværs af alle moduler, videoer og quizspørgsmål

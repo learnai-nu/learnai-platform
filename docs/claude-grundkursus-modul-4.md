@@ -1,7 +1,12 @@
 # Modul 4 – Giv Claude struktur og hukommelse
 
-Lektionsindhold, udkast 1. Hører til `docs/claude-grundkursus.md`.
+Lektionsindhold, udkast 2. Hører til `docs/claude-grundkursus.md`.
 Bruger standardcasen i `docs/claude-grundkursus-case.md`.
+
+**Opdateret 21. december 2026** efter changelog-gennemgang, se
+`docs/claude-grundkursus-changelog-review.md`. Ændret siden udkast 1: 4.3 skelner nu mellem tre
+kategorier i stedet for to, navigationen i 4.4 peger på den samlede Plugins-side, og 4.5 nævner det
+fælles bibliotek.
 
 **Modulets løfte:** deltageren holder op med at skrive den samme kontekst forfra hver gang.
 
@@ -180,43 +185,46 @@ Hvor mange af dine mest brugte dokumenter har et filnavn, du selv kan tyde om et
 
 ---
 
-## Lektion 4.3 – Artifacts: når svaret bliver et dokument
+## Lektion 4.3 – Claude-formater, artifacts og filer
 
 **Varighed:** 8 min. Video: 4 min.
 
 ### Læringsmål
 
-Efter lektionen kan deltageren genkende et artifact, bede om et, redigere i det og dele det — og ved,
-hvad der *ikke* er et artifact.
+Efter lektionen kan deltageren skelne mellem Claude-formater, artifacts og almindelige filer, bede om
+det rigtige og dele det.
 
 ### Brødtekst
 
 Nogle gange er Claudes svar noget, du læser. Andre gange er det noget, du skal bruge.
 
-Når svaret er substantielt og skal kunne redigeres eller genbruges, laver Claude det som et
-**artifact** — et selvstændigt vindue ved siden af samtalen, hvor indholdet lever sit eget liv. Du
-kan rette i det, bede om ændringer, og indholdet bliver opdateret i stedet for at blive skrevet
-forfra længere nede i chatten.
+Og her bliver folk forvirrede, fordi der er **tre** slags resultater, ikke to. Når du kender de tre,
+holder du op med at lede det forkerte sted.
 
-**Hvad der bliver til artifacts:**
+| Kategori | Hvor det bor | Hvad det er |
+|---|---|---|
+| **Claude-formater** | Inde i Claude, kan redigeres og deles | Claude Docs, Claude Sheets, Claude Slides, Claude Whiteboards |
+| **Artifacts** | I et vindue ved siden af samtalen | Diagrammer, kode, websider, små værktøjer |
+| **Almindelige filer** | Din downloadmappe | Word, Excel, PowerPoint, PDF |
 
-- Dokumenter og længere tekster
-- Kode
-- Websider
-- Diagrammer og visualiseringer
-- Små interaktive værktøjer
+**Claude-formaterne** er dem, du oftest får brug for i administrativt arbejde. Et Claude Doc er et
+dokument, du og Claude kan arbejde videre i, og som du kan dele med en kollega. Claude Sheets er det
+samme for tabeller og regneark. De findes på alle planer, også gratisplanen.
 
-**Hvad der ikke gør — og det her forvirrer alle:**
+**Artifacts** er det, der bor i vinduet ved siden af samtalen. Du retter i dem, beder om ændringer,
+og indholdet bliver opdateret i stedet for at blive skrevet forfra længere nede i chatten. På nogle
+planer kan du bede Claude om ændringer direkte inde fra artifactet.
 
-Word, Excel, PowerPoint og PDF er **ikke** artifacts. Beder du om en Excel-fil, laver Claude en
-rigtig fil, du henter ned. Det er en anden mekanisme, og den har sine egne muligheder — mere om det
-i 4.4.
+**Almindelige filer** er dem, du skal sende til nogen uden for huset, eller åbne i et program, I
+allerede bruger. Beder du om en Excel-fil, får du en rigtig .xlsx, du henter ned.
 
-Grundreglen: **et artifact bor i vinduet. En fil lander i din downloadmappe.**
+Grundreglen, hvis du kun husker én ting: **vil du arbejde videre i det, skal det være et
+Claude-format eller et artifact. Skal du sende det videre som fil, så bed om en fil.**
 
 ### Tre vaner, der gør artifacts brugbare
 
-**1. Bed eksplicit om det.** "Lav det som et artifact" virker, når Claude ikke selv gør det.
+**1. Bed eksplicit om det, du vil have.** "Lav det som et Claude Doc", "lav det som et artifact"
+eller "giv mig det som en Excel-fil". Claude gætter fornuftigt, men den gætter.
 
 **2. Ret én ting ad gangen.** "Gør afsnit to kortere" giver et præcist resultat. "Gør det hele
 bedre, kortere og mere konkret" giver et nyt dokument, hvor du ikke kan se, hvad der skete.
@@ -234,19 +242,21 @@ før du deler. Det gælder især dokumenter, der er bygget på materiale fra din
 
 ### Videomanus (4 min)
 
-1. Bed om en oversigt over rejseafregningsreglerne til onboardingmaterialet. Vis at det åbner som
-   artifact
-2. Ret én ting: "gør tabellen til en punktopstilling". Vis at det opdateres i vinduet
-3. Bed derefter om det samme som en Excel-fil. Vis at det bliver en fil, ikke et artifact
-4. Sig forskellen højt: vinduet mod downloadmappen
+1. Bed om en oversigt over rejseafregningsreglerne til onboardingmaterialet som et Claude Doc. Vis
+   at det åbner inde i Claude og kan redigeres
+2. Ret én ting: "gør tabellen til en punktopstilling". Vis at det opdateres
+3. Bed om et diagram over godkendelsesflowet. Vis at det bliver et artifact i vinduet
+4. Bed om det samme som en Excel-fil. Vis at det lander som en fil
+5. Sig de tre kategorier højt, mens alle tre ligger på skærmen
 
 ### Øvelse
 
-Tag resultatet fra dit projekt i 4.2 og bed om det som et artifact.
+Tag resultatet fra dit projekt i 4.2 og bed om det som et Claude Doc.
 
 Lav derefter tre præcise rettelser, én ad gangen. Notér, hvad der skete efter hver.
 
-Til sidst: bed om det samme som en fil, du kan hente ned. Læg mærke til forskellen.
+Til sidst: bed om det samme som en fil, du kan hente ned. Læg mærke til forskellen på de to, og
+hvornår du ville bruge hver af dem.
 
 ### Refleksion
 
@@ -288,9 +298,9 @@ den.
 Der findes færdige skills til Word, Excel, PowerPoint og PDF. Det er dem, der gør, at Claude kan
 lave en rigtig regnearksfil frem for en tabel i chatten — jf. 4.3.
 
-De skal være slået til under indstillingerne, sammen med kodeudførelse og filoprettelse. På
-Enterprise-planer skal en ejer først aktivere det for hele organisationen. Kan du ikke finde
-funktionen, er det typisk der, den er stoppet.
+De slås til på **Plugins-siden** i indstillingerne. Siden samler skills, connectors og plugins ét
+sted — tidligere lå de på hver sin fane. På Enterprise-planer skal en ejer først aktivere det for
+hele organisationen. Kan du ikke finde funktionen, er det typisk der, den er stoppet.
 
 ### Din egen skill
 
@@ -311,6 +321,10 @@ Installér kun skills fra kilder, du stoler på, og læs indholdet igennem førs
 instruktioner, Claude følger — og instruktioner kan være skrevet af andre end dig.
 
 Det er samme vurdering, som når du åbner en makro i et regneark fra en ukendt afsender.
+
+Pointen er blevet vigtigere, ikke mindre: fra december 2026 kan skills også komme fra tilkoblede
+MCP-servere, og på Pro, Max og Ultra er det slået til som standard. Så du kan have skills i brug,
+du ikke selv har installeret. Det er værd at se efter på Plugins-siden én gang.
 
 ### Videomanus (4 min)
 
@@ -390,6 +404,9 @@ Den her tabel er værd at gemme:
 | Er en fremgangsmåde, ikke viden | I en skill |
 | Noget Claude selv har samlet op | I hukommelsen — gennemse den |
 
+Og hvis du ikke kan finde noget, du har lavet: **dit bibliotek** samler samtaler og artifacts ét
+sted, på alle planer. Det er stedet at lede, ikke chathistorikken.
+
 ### Videomanus (3 min)
 
 1. Vis indstillingen for personlige præferencer. Skriv en ind
@@ -432,14 +449,14 @@ sende den med ind i alle samtaler, også de irrelevante.*
 
 *Forklaring: ringbindet mod opskriften. Viden mod metode.*
 
-**3.** Du beder Claude om et regneark med oversigten. Hvad får du?
-- a) Et artifact, du kan redigere i vinduet
-- b) En fil, du kan hente ned ✔
-- c) En tabel i chatten
-- d) Det afhænger af, om du beder om et artifact
+**3.** Du skal lave en oversigt, som du og en kollega skal rette i hen over ugen. Hvad beder du om?
+- a) Et Claude Doc eller Claude Sheet ✔
+- b) En Excel-fil
+- c) En PDF
+- d) En tabel i svaret
 
-*Forklaring: Excel, Word, PowerPoint og PDF er filer, ikke artifacts. Artifacts bor i vinduet, filer
-lander i downloadmappen.*
+*Forklaring: skal der arbejdes videre i det, hører det til i et Claude-format. En Excel-fil er til
+det, der skal sendes ud af huset eller åbnes i et program, I allerede bruger.*
 
 **4.** Du har lagt 40 dokumenter i en videnbase, og Claude henter jævnligt det forkerte frem. Hvad
 gør du?
@@ -468,6 +485,13 @@ afsender.*
   `docs/claude-grundkursus-case.md`. Tal og betegnelser skal stemme nøjagtigt overens med casen.
 - Projektinstruktionen i 4.1 er en udvidelse af kontekstblokken fra 2.2. De to skal holdes
   konsistente — det er samme tekst, der vokser. Ændres den ene, skal den anden rettes med.
+- **Changelog-afhængigt modul.** Dette modul rører flest produktnavne og navigationsveje i hele
+  kurset og skal gennemgås ved hvert changelog-review. Se handlingslisten i
+  `docs/claude-grundkursus-changelog-review.md`.
+- Claude Sheets og Whiteboards blev GA 17. december 2026 og er de nyeste elementer i kurset. Tjek
+  dem umiddelbart før optagelse.
+- Overvej en kort lektion 4.6 om Claude Sheets. Målgruppen er administrativ, og regneark er deres
+  hverdag — det er sandsynligvis modulets mest efterspurgte emne. Beslutning mangler.
 - **Modulet er kursets tungeste, og 4.4 om skills er den lektion, der vil koste flest deltagere.**
   Overvej at gøre skills valgfri fordybelse, hvis brugertest viser frafald. Kurset skal kunne stå
   uden 4.4.
