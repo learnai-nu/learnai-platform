@@ -79,3 +79,14 @@ describe('lesson helpers', () => {
 		expect(parseLessonBlocks({ blocks: 'nope' })).toEqual([]);
 	});
 });
+
+describe('demo front page', () => {
+	const demoHome = readFileSync(new URL('../src/pages/demo-site/index.astro', import.meta.url), 'utf8');
+	const publicHome = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+
+	it('links to the free course inside the private demo only', () => {
+		expect(demoHome).toContain('href={`/demo-site${freeCoursePath()}`}');
+		expect(demoHome).not.toMatch(/ai-for-ledere|ai-i-arbejdet|pris|venteliste/i);
+		expect(publicHome).not.toContain('/kurser');
+	});
+});

@@ -822,6 +822,7 @@ body.blue-orbit {
 	color: var(--orbit-on-surface);
 }
 .blue-orbit .orbit-final-cta h2 { max-width: 22ch; margin: .75rem 0 0; font-size: clamp(1.9rem, 3.4vw, 2.75rem); font-weight: 500; line-height: 1.1; letter-spacing: -.015em; }
+.blue-orbit .demo-course-lead { max-width: 52ch; margin: .75rem 0 0; color: var(--orbit-on-surface-variant); line-height: 1.55; }
 
 /* Footer on the light ground, like every other section. */
 .orbit-footer { border-top: 1px solid var(--orbit-outline-variant); background: var(--orbit-surface-low); color: var(--orbit-on-surface-variant); }
