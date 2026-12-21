@@ -12,12 +12,10 @@ const isEnglish = locale === 'en';
 	</div>
 	<div class="orbit-footer-column">
 		<strong>{isEnglish ? 'Explore' : 'Udforsk'}</strong>
-		<a href={isEnglish ? '/en/learn' : '/laer'}>{isEnglish ? 'Learn AI' : 'Artikler & guides'}</a>
+		<a href={isEnglish ? '/en/learn' : '/laer?type=news'}>{isEnglish ? 'AI news' : 'Nyheder'}</a>
 		<a href="/laer?type=prompt">{isEnglish ? 'Prompts (Danish)' : 'Prompts'}</a>
 		<a href={isEnglish ? '/en/tools' : '/tools'}>{isEnglish ? 'Tools' : 'Værktøjer'}</a>
-		<a href={isEnglish ? '/en/use-cases' : '/use-cases'}>Use cases</a>
 		<a href={isEnglish ? '/en/resources' : '/resources'}>{isEnglish ? 'Resources' : 'Ressourcer'}</a>
-		<a href={isEnglish ? '/en/events' : '/events'}>Events</a>
 	</div>
 	<div class="orbit-footer-column">
 		<strong>LearnAI</strong>
@@ -28,7 +26,6 @@ const isEnglish = locale === 'en';
 	</div>
 	<div class="orbit-footer-column">
 		<strong>{isEnglish ? 'Use LearnAI' : 'Brug LearnAI'}</strong>
-		<a href="/mentor">AI Mentor</a>
 		<a href="/privatliv">{isEnglish ? 'Privacy (Danish)' : 'Privatliv'}</a>
 		<a href="/privatliv" data-consent-reopen>{isEnglish ? 'Cookie settings' : 'Cookieindstillinger'}</a>
 	</div>

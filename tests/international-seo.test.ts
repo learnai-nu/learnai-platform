@@ -63,6 +63,6 @@ describe('international SEO', () => {
 		expect(navigation.menuGroups).toBe(englishMenuGroups);
 		expect(navigation.primaryCta.href).toBe('/en/learn');
 		expect(navigation.dockItems.some((item) => item.href === '/en/tools')).toBe(true);
-		expect(englishMenuGroups.flatMap((group) => group.items).some((item) => item.href === '/en/use-cases')).toBe(true);
+		expect(englishMenuGroups.flatMap((group) => group.items).some((item) => item.href === '/en/use-cases')).toBe(false);
 	});
 });

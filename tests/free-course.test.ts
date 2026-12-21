@@ -108,3 +108,30 @@ describe('author copy', () => {
 		}
 	});
 });
+
+describe('notice period', () => {
+	it('closes the sections aimed at businesses, leaders or professional use', async () => {
+		const { isNoticePeriodClosed } = await import('../src/lib/demo-site/notice-period');
+		for (const path of ['/use-cases', '/events', '/mentor', '/arbejdskompas', '/virksomheder', '/en', '/en/learn', '/api/ai/mentor']) {
+			expect(isNoticePeriodClosed(path)).toBe(true);
+		}
+		for (const path of ['/laer', '/podcast', '/ugebrief', '/tools', '/kurser/ai-i-praksis-dit-foerste-kursus', '/demo-site', '/entre']) {
+			expect(isNoticePeriodClosed(path)).toBe(false);
+		}
+		const middleware = readFileSync(new URL('../src/middleware.ts', import.meta.url), 'utf8');
+		expect(middleware).toContain('if (isNoticePeriodClosed(pathname))');
+	});
+
+	it('keeps the demo homepage copy about everyday use, not work', () => {
+		for (const path of [
+			'../src/components/marketing/HeroLearningPreview.astro',
+			'../src/components/marketing/LearningModel.astro',
+			'../src/pages/demo-site/index.astro',
+			'../src/pages/om-mig.astro',
+			'../src/components/marketing/HomeAuthor.astro',
+		]) {
+			const source = readFileSync(new URL(path, import.meta.url), 'utf8');
+			expect(source).not.toMatch(/dit arbejde|arbejdet videre|daglige arbejde|kolleg|virksomhed|ledere|forretning|mødereferat|\/mentor|\/use-cases/i);
+		}
+	});
+});

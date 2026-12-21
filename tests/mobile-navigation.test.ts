@@ -59,11 +59,9 @@ describe('delt navigationsmodel', () => {
 	});
 
 	it('marks the current section, including the ?type= variants', () => {
-		const learn = menuGroups[0].items[0];
-		expect(isNavItemActive(learn, { pathname: '/laer', currentType: null })).toBe(true);
-		expect(isNavItemActive(learn, { pathname: '/laer', currentType: 'news' })).toBe(false);
-		expect(isNavItemActive(learn, { pathname: '/laer', currentType: 'article' })).toBe(true);
-		expect(isNavItemActive(learn, { pathname: '/laer', currentType: 'guide' })).toBe(true);
-		expect(isNavItemActive(learn, { pathname: '/kurser', currentType: null })).toBe(false);
+		const news = menuGroups[0].items[0];
+		expect(isNavItemActive(news, { pathname: '/laer', currentType: 'news' })).toBe(true);
+		expect(isNavItemActive(news, { pathname: '/laer', currentType: 'prompt' })).toBe(false);
+		expect(isNavItemActive(news, { pathname: '/kurser', currentType: null })).toBe(false);
 	});
 });

@@ -52,6 +52,6 @@ describe('"Denne uge" from the database', () => {
 		const component = readFileSync(new URL('../src/components/marketing/ThisWeek.astro', import.meta.url), 'utf8');
 		expect(component).toContain("summariseLatestWeek(");
 		expect(component).toContain('digest.week >= episode.week');
-		expect(component).toContain(': episode.topics');
+		expect(component).toContain(': visibleTopics(episode.topics)');
 	});
 });

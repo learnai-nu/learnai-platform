@@ -27,51 +27,44 @@ export interface NavGroup {
 
 export const menuGroups: NavGroup[] = [
 	{
-		label: 'Viden & nyheder',
+		label: 'Nyheder',
 		heading: 'Hold dig opdateret',
-		intro: 'Artikler, guides og ugens nyheder — som tekst, lyd eller mail.',
+		intro: 'Ugens AI-nyheder — som tekst, lyd eller mail.',
 		items: [
-			{ label: 'Artikler & guides', description: 'Trin-for-trin og forklaringer', href: '/laer', section: '/laer', type: 'knowledge' },
 			{ label: 'Nyheder & indsigt', description: 'Det vigtigste fra AI-verdenen', href: '/laer?type=news', section: '/laer', type: 'news' },
 			{ label: 'Podcast', description: 'Lyt til ugens AI-overblik', href: '/podcast', section: '/podcast' },
 			{ label: 'Ugebrief', description: 'Ugens overblik direkte i indbakken', href: '/ugebrief', section: '/ugebrief' },
-			{ label: 'Events', description: 'Konferencer og meetups', href: '/events', section: '/events' },
 			{ label: 'Ressourcer', description: 'Podcasts, bøger og kanaler', href: '/resources', section: '/resources' },
 		],
 	},
 	{
-		label: 'Prompts & værktøjer',
-		heading: 'Brug AI i praksis',
-		intro: 'Fra den første prompt til konkrete arbejdsgange og det rigtige værktøj.',
+		label: 'Kom i gang',
+		heading: 'Brug AI i din hverdag',
+		intro: 'Et gratis begynderkursus, prompts og det rigtige værktøj.',
 		items: [
-			{ label: 'AI Mentor', description: 'Få hjælp til dit næste skridt', href: '/mentor', section: '/mentor' },
+			{ label: 'Gratis minikursus', description: 'AI i praksis på cirka en time', href: '/kurser/ai-i-praksis-dit-foerste-kursus', section: '/kurser' },
 			{ label: 'Prompts', description: 'Skabeloner, du kan bruge direkte', href: '/laer?type=prompt', section: '/laer', type: 'prompt' },
 			{ label: 'Værktøjer', description: 'Find AI-værktøjet til opgaven', href: '/tools', section: '/tools' },
-			{ label: 'Eksempler fra praksis', description: 'Se hvordan andre bruger AI', href: '/use-cases', section: '/use-cases' },
 		],
 	},
 ];
 
 export const englishMenuGroups: NavGroup[] = [
 	{
-		label: 'Learn AI',
-		intro: 'Guides, news and practical analysis for using AI at work.',
+		label: 'AI news',
+		intro: 'The most important AI developments, every week.',
 		items: [
-			{ label: 'Guides & learning', description: 'Practical explanations in English', href: '/en/learn', section: '/en/learn', type: 'knowledge' },
 			{ label: 'News & analysis', description: 'The most important AI developments', href: '/en/learn', section: '/en/learn', type: 'news' },
 			{ label: 'Podcast (Danish)', description: 'Listen to the weekly AI overview', href: '/podcast', section: '/podcast' },
 			{ label: 'Weekly brief (Danish)', description: 'Weekly overview by email', href: '/ugebrief', section: '/ugebrief' },
-			{ label: 'Events', description: 'Conferences and meetups', href: '/en/events', section: '/en/events' },
 			{ label: 'Resources', description: 'Podcasts, books and channels', href: '/en/resources', section: '/en/resources' },
 		],
 	},
 	{
 		label: 'Use AI',
-		intro: 'Choose a useful tool or start from a concrete workplace example.',
+		intro: 'Choose a useful tool or start from a ready-made prompt.',
 		items: [
 			{ label: 'AI tools', description: 'Find the right tool for the task', href: '/en/tools', section: '/en/tools' },
-			{ label: 'Use cases', description: 'See how others use AI', href: '/en/use-cases', section: '/en/use-cases' },
-			{ label: 'AI Mentor', description: 'Guidance in Danish', href: '/mentor', section: '/mentor' },
 			{ label: 'Prompts', description: 'Danish prompt library', href: '/laer?type=prompt', section: '/laer', type: 'prompt' },
 		],
 	},
@@ -103,8 +96,8 @@ export interface DockItem {
  * destinations plus the menu — more than that and the targets get too small.
  */
 export const dockItems: DockItem[] = [
-	{ label: 'Viden', icon: 'learn', href: '/laer', section: '/laer' },
-	{ label: 'Eksempler', icon: 'courses', href: '/use-cases', section: '/use-cases' },
+	{ label: 'Nyheder', icon: 'learn', href: '/laer?type=news', section: '/laer' },
+	{ label: 'Kursus', icon: 'courses', href: '/kurser/ai-i-praksis-dit-foerste-kursus', section: '/kurser' },
 	{ label: primaryCta.label, icon: 'start', href: primaryCta.href, section: primaryCta.href },
 	{ label: 'Værktøjer', icon: 'tools', href: '/tools', section: '/tools' },
 	{ label: 'Menu', icon: 'menu' },
@@ -112,7 +105,7 @@ export const dockItems: DockItem[] = [
 
 export const englishDockItems: DockItem[] = [
 	{ label: 'Learn', icon: 'learn', href: '/en/learn', section: '/en/learn' },
-	{ label: 'Use cases', icon: 'courses', href: '/en/use-cases', section: '/en/use-cases' },
+	{ label: 'Podcast', icon: 'courses', href: '/podcast', section: '/podcast' },
 	{ label: englishPrimaryCta.label, icon: 'start', href: englishPrimaryCta.href, section: englishPrimaryCta.href },
 	{ label: 'Tools', icon: 'tools', href: '/en/tools', section: '/en/tools' },
 	{ label: 'Menu', icon: 'menu' },
@@ -133,8 +126,8 @@ export function navigationForLocale(locale: 'da' | 'en' = 'da') {
  */
 export const siteAuthor = {
 	name: 'Jesper Schneider',
-	role: 'Digital forretning & AI',
-	summary: 'Står bag LearnAI og har arbejdet med digital forretning i 25+ år.',
+	role: 'Digitale produkter & AI',
+	summary: 'Står bag LearnAI og har arbejdet med digitale produkter i 25+ år.',
 	/** Personal presentation on LearnAI itself, so readers stay on the site. /om is LearnAI's mission page. */
 	href: '/om-mig',
 	initials: 'JS',
@@ -142,7 +135,7 @@ export const siteAuthor = {
 	image: '/om/portraet-placeholder.svg',
 	sameAs: ['https://jesperschneider.dk/', 'https://www.linkedin.com/in/jesperschneider/'],
 	/** Credentials rendered as badges and as `hasCredential` in the Person node. */
-	credentials: ['AI i praksis', 'Digital forretning', 'E-commerce'],
+	credentials: ['AI i praksis', 'Digitale produkter', 'E-commerce'],
 	/** Topical authority signals for the `knowsAbout` property. */
 	knowsAbout: [
 		'Kunstig intelligens',
