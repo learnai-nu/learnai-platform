@@ -564,7 +564,7 @@ body.blue-orbit {
 	height: 2px;
 	margin-right: .55rem;
 	border-radius: 2px;
-	background: var(--color-amber);
+	background: var(--color-accent);
 }
 
 .orbit-hero {
@@ -583,7 +583,7 @@ body.blue-orbit {
 .orbit-hero-lead { max-width: 34rem; margin: 0 0 2rem; color: var(--orbit-on-surface-variant); }
 .orbit-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
 .orbit-proof-line { display: flex; align-items: center; gap: .5rem; margin: 1.25rem 0 0; color: var(--orbit-on-surface-variant); font-size: .875rem; }
-.orbit-proof-line::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--color-amber); }
+.orbit-proof-line::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--color-accent); }
 
 /* The hero's task card is a working search form, not a picture of one. */
 .task-card {
@@ -596,7 +596,7 @@ body.blue-orbit {
 	background: var(--orbit-surface-bright);
 	box-shadow: var(--orbit-shadow-2);
 }
-.task-card-kicker { margin: 0 0 .75rem; color: var(--color-amber-text); font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.task-card-kicker { margin: 0 0 .75rem; color: var(--color-accent-text); font-size: .8125rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .blue-orbit .task-card h2 { max-width: 20ch; margin: 0 0 1.5rem; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1.12; letter-spacing: -.01em; }
 .task-field {
 	display: flex;
@@ -669,7 +669,7 @@ body.blue-orbit {
 	padding: 1.5rem 0;
 	border-top: 1px solid var(--orbit-outline-variant);
 }
-.orbit-principle::before { content: ""; flex: none; width: 1.5rem; height: 2px; background: var(--color-amber); transform: translateY(-.35em); }
+.orbit-principle::before { content: ""; flex: none; width: 1.5rem; height: 2px; background: var(--color-accent); transform: translateY(-.35em); }
 .orbit-principle p { max-width: 46rem; margin: 0; color: var(--color-greige-800); font-family: var(--type-family-display); font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-style: italic; line-height: 1.4; }
 
 .orbit-section { width: var(--orbit-shell); max-width: 1240px; margin: 0 auto; padding-block: clamp(3.5rem, 6vw, 5rem); }
@@ -690,25 +690,25 @@ body.blue-orbit {
 .orbit-need-card:hover, .orbit-need-card:focus-visible { border-color: var(--color-light-blue); box-shadow: var(--orbit-shadow-2); transform: translateY(-2px); }
 .need-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .need-number { color: var(--color-navy); font-family: var(--type-family-display); font-size: 2rem; font-weight: 500; line-height: 1; }
-.need-mark { color: var(--color-amber-text); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.need-mark { color: var(--color-accent-text); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .blue-orbit .orbit-need-card h3 { margin: 2rem 0 .75rem; font-size: clamp(1.2rem, 1.6vw, 1.375rem); font-weight: 700; line-height: 1.27; letter-spacing: -.01em; }
 .orbit-need-card p { margin: 0 0 1.5rem; color: var(--orbit-on-surface-variant); }
 .orbit-need-card strong { display: inline-flex; align-items: center; gap: .4rem; margin-top: auto; color: var(--orbit-primary); font-size: .9375rem; font-weight: 600; }
 .orbit-need-card strong b { transition: transform .2s var(--orbit-ease); }
 .orbit-need-card:hover strong b { transform: translateX(3px); }
 
-/* Featured course: white card, one amber hairline and a Fraunces number. */
+/* Featured course: white card, one accent hairline and a Fraunces number. */
 .orbit-course-card-featured {
 	display: grid;
 	grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr);
 	overflow: hidden;
-	border: 1px solid var(--color-amber);
+	border: 1px solid var(--color-accent);
 	border-radius: 1.25rem;
 	background: var(--orbit-surface-bright);
 	transition: box-shadow .2s var(--orbit-ease);
 }
 .orbit-course-card-featured:hover, .orbit-course-card-featured:focus-within { box-shadow: var(--orbit-shadow-2); }
-.orbit-course-art { display: grid; min-height: 20rem; place-items: center; padding: 2rem; background: var(--color-sand); }
+.orbit-course-art { display: grid; min-height: 20rem; place-items: center; padding: 2rem; background: var(--color-accent-soft); }
 .course-workbook-cover {
 	display: flex;
 	width: min(15rem, 80%);
@@ -720,16 +720,16 @@ body.blue-orbit {
 	box-shadow: var(--orbit-shadow-3);
 	color: var(--color-navy);
 }
-.course-workbook-cover small { color: var(--color-amber-text); font-size: .75rem; font-weight: 700; letter-spacing: .08em; }
+.course-workbook-cover small { color: var(--color-accent-text); font-size: .75rem; font-weight: 700; letter-spacing: .08em; }
 .course-workbook-cover strong { margin-top: auto; font-family: var(--type-family-display); font-size: clamp(2.2rem, 3.5vw, 3rem); font-weight: 500; line-height: 1; letter-spacing: -.015em; }
-.course-workbook-cover span { margin-top: 1.25rem; padding-top: .75rem; border-top: 1px solid var(--color-amber); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.course-workbook-cover span { margin-top: 1.25rem; padding-top: .75rem; border-top: 1px solid var(--color-accent); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .orbit-course-body { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.75rem, 4vw, 3.25rem); }
-.orbit-course-meta { margin: 0; color: var(--color-amber-text); }
+.orbit-course-meta { margin: 0; color: var(--color-accent-text); }
 .blue-orbit .orbit-course-body h3 { margin: 1rem 0 .75rem; font-family: var(--type-family-display); font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 500; line-height: 1.12; letter-spacing: -.01em; }
 .orbit-course-body > p:not(.orbit-course-meta) { max-width: 36rem; margin: 0 0 2rem; color: var(--orbit-on-surface-variant); }
 .orbit-course-lessons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 1.5rem; margin: 0 0 2rem; padding: 0; list-style: none; counter-reset: lesson; }
 .orbit-course-lessons li { display: flex; gap: .65rem; color: var(--orbit-on-surface); font-size: .9375rem; line-height: 1.4; counter-increment: lesson; }
-.orbit-course-lessons li::before { content: counter(lesson, decimal-leading-zero); flex: none; color: var(--color-amber-text); font-family: var(--type-family-display); font-weight: 500; }
+.orbit-course-lessons li::before { content: counter(lesson, decimal-leading-zero); flex: none; color: var(--color-accent-text); font-family: var(--type-family-display); font-weight: 500; }
 @media (max-width: 640px) { .orbit-course-lessons { grid-template-columns: 1fr; } }
 .orbit-course-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid var(--orbit-outline-variant); }
 .orbit-course-footer > span { color: var(--orbit-on-surface-variant); font-size: .9375rem; }
@@ -753,7 +753,7 @@ body.blue-orbit {
 	transition: border-color .2s var(--orbit-ease), box-shadow .2s var(--orbit-ease), transform .2s var(--orbit-ease);
 }
 .this-week-topics a:hover, .this-week-topics a:focus-visible { border-color: var(--color-light-blue); box-shadow: var(--orbit-shadow-2); transform: translateY(-2px); }
-.this-week-label { color: var(--color-amber-text); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.this-week-label { color: var(--color-accent-text); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .blue-orbit .this-week-topics h3 { margin: .75rem 0 .5rem; font-size: 1.125rem; font-weight: 700; line-height: 1.3; letter-spacing: -.005em; }
 .this-week-topics p { margin: 0; color: var(--orbit-on-surface-variant); font-size: .9375rem; }
 .this-week-side { display: grid; grid-template-rows: auto 1fr; gap: 1rem; }
@@ -762,9 +762,9 @@ body.blue-orbit {
 	align-items: center;
 	gap: 1rem;
 	padding: 1.25rem 1.5rem;
-	border: 1px solid var(--color-amber);
+	border: 1px solid var(--color-accent);
 	border-radius: 1rem;
-	background: var(--color-sand);
+	background: var(--color-accent-soft);
 	color: var(--orbit-on-surface);
 	transition: box-shadow .2s var(--orbit-ease);
 }
@@ -818,7 +818,7 @@ body.blue-orbit {
 	margin: 0 auto clamp(4rem, 7vw, 6rem);
 	padding: clamp(2.5rem, 5vw, 4rem);
 	border-radius: 1.25rem;
-	background: var(--color-sand);
+	background: var(--color-accent-soft);
 	color: var(--orbit-on-surface);
 }
 .blue-orbit .orbit-final-cta h2 { max-width: 22ch; margin: .75rem 0 0; font-size: clamp(1.9rem, 3.4vw, 2.75rem); font-weight: 500; line-height: 1.1; letter-spacing: -.015em; }
