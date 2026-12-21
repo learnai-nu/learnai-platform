@@ -120,6 +120,8 @@ ekstern viden i modul 5, datavurdering i modul 6, eval i modul 7 og rutine i mod
 
 ### Modul 1 – Mød Claude (25 min, 1.1 og 1.2 er preview)
 
+Fuldt lektionsindhold: `docs/claude-grundkursus-modul-1.md`.
+
 | Lektion | Indhold | Øvelse |
 |---|---|---|
 | 1.1 | Hvad Claude er: tænkepartner, ikke svarmaskine. Constitutional AI kort og forståeligt | Skriv dit eget mål med kurset |
@@ -155,6 +157,8 @@ I 2.5 skal redigér-blyanten på egne beskeder med, og pointen om at starte en n
 er kørt af sporet.
 
 ### Modul 3 – Vælg den rigtige arbejdsform (25 min)
+
+Fuldt lektionsindhold: `docs/claude-grundkursus-modul-3.md`.
 
 | Lektion | Indhold | Øvelse |
 |---|---|---|
