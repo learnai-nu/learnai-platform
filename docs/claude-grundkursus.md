@@ -221,6 +221,8 @@ Sikkerhedspointe i 4.4: installér kun skills fra kilder, du stoler på, og læs
 
 ### Modul 5 – Træk viden ind udefra (30 min)
 
+Fuldt lektionsindhold: `docs/claude-grundkursus-modul-5.md`.
+
 | Lektion | Indhold | Øvelse |
 |---|---|---|
 | 5.1 | Connectors: kobl Claude til dine egne værktøjer. Web-connectors og desktop-udvidelser | Kobl ét værktøj på og test det |
@@ -243,6 +245,9 @@ Begrebet hører til udviklersporet.
 Kildekontrollen i 5.3 er ikke valgfri. Den er der, hvor kurset adskiller sig fra en funktionsrundtur.
 
 ### Modul 6 – Data, sikkerhed og ansvar (30 min)
+
+Fuldt lektionsindhold: `docs/claude-grundkursus-modul-6.md`. **Indeholder fire faktatjek-bokse, der skal
+udfyldes og dateres af en dansk fagredaktør før publicering.**
 
 | Lektion | Indhold | Øvelse |
 |---|---|---|
@@ -421,7 +426,9 @@ sig med tekst i version 1.
 - [ ] Casens tal og betegnelser er konsistente på tværs af alle moduler, videoer og quizspørgsmål
 - [ ] Navnet "Fællesorganisationen Nord" tjekket mod CVR og almindelig søgning
 - [ ] Casens eksempeldata produceret og tilgængelige som download
-- [ ] Modul 6 faktatjekket mod Datatilsynet, GDPR og AI-forordningen
+- [ ] Alle fire faktatjek-bokse i modul 6 udfyldt, dateret og fagredaktionelt godkendt
+- [ ] AI-forordningens anvendelsesdatoer slået op på udgivelsesdagen, ikke gengivet fra ældre materiale
+- [ ] Udsagn om krav til AI-kompetence gengivet konservativt og dokumenteret
 - [ ] Quizspørgsmål fagligt valideret, med mindst ét spørgsmål om evals
 - [ ] Alle videoer optaget, tekstet, dateret og kontrolleret mod aktuelt interface
 - [ ] Certifikatskabelon, verifikations-ID og LinkedIn-deling testet
