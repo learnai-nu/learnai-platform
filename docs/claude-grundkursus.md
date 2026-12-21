@@ -48,7 +48,7 @@ sprog, kontekst og jura, ikke på at skjule alternativet.
 - Varighed: ca. 250 minutter, 8 moduler, 35 lektioner
 - Format: skærmoptaget video i hver lektion (2-5 min) plus tekst og én øvelse, eget tempo
 - Certifikat: LearnAI.nu-certifikat ved gennemført forløb og bestået quiz
-- Quiz: 12 scenariebaserede spørgsmål, 70 procent for at bestå, ubegrænsede forsøg
+- Quiz: 12 scenariebaserede spørgsmål trukket fra en bank på 24, 9 rigtige for at bestå, ubegrænsede forsøg
 - Preview: lektion 1.1 og 1.2 er gratis preview på salgssiden
 
 ## Forudsætninger
@@ -108,6 +108,7 @@ Efter kurset kan deltageren:
 | `claude-grundkursus-changelog-review.md` | Changelog-gennemgang 21. december 2026 |
 | `claude-grundkursus-modul-1.md` … `-modul-8.md` | Fuldt lektionsindhold, ét dokument per modul |
 | `claude-grundkursus-casedata/` | Casens eksempeldata som kildetekst, med README |
+| `claude-grundkursus-quiz.md` | Den afsluttende quiz: bank, dækningsmatrix og regler |
 
 **Status: alle otte moduler har fuldt lektionsindhold, og casens eksempeldata er skrevet** — 35 lektioner, ca. 250 minutter fordelt som
 25, 35, 25, 46, 30, 30, 30 og 31 minutter. Mangler før produktion: casens eksempeldata,
@@ -454,7 +455,9 @@ sig med tekst i version 1.
 - [ ] Alle fire faktatjek-bokse i modul 6 udfyldt, dateret og fagredaktionelt godkendt
 - [ ] AI-forordningens anvendelsesdatoer slået op på udgivelsesdagen, ikke gengivet fra ældre materiale
 - [ ] Udsagn om krav til AI-kompetence gengivet konservativt og dokumenteret
-- [ ] Quizspørgsmål fagligt valideret, med mindst ét spørgsmål om evals
+- [ ] Quizspørgsmål fagligt valideret, med mindst ét spørgsmål om evals i hvert træk
+- [ ] Quizbanken på 24 spørgsmål implementeret med tilfældigt træk, eller forsøg begrænset i stedet
+- [ ] Bestågrænsen vises som "9 af 12", ikke som procentsats
 - [ ] Alle videoer optaget, tekstet, dateret og kontrolleret mod aktuelt interface
 - [ ] Certifikatskabelon, verifikations-ID og LinkedIn-deling testet
 - [ ] Betalings- og adgangsflow testet på det valgte prispunkt
