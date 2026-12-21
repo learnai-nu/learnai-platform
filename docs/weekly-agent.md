@@ -75,7 +75,15 @@ Går noget galt, ruller `rollback.sql` importen tilbage.
 
 ### 3. Podcast
 
-1. Skriv manuskriptet og generér lyden:
+1. Skriv manuskriptet. Podcasten skal vare 6–8 minutter, så siden kan love "5–8 minutter".
+   Det svarer til 5.500–7.000 tegn; Søren læser cirka 14 tegn i sekundet. Strukturen er:
+   - intro med ugenummer og periode,
+   - ugens tophistorie i to til tre sætninger,
+   - lanceringer, dybdegående historie, marketing og business. Hver af de fire dele er cirka
+     1.200–1.600 tegn og slutter med, hvad det betyder i praksis,
+   - én pointe at tage med og en afslutning.
+
+   Hold dig under modellens grænse på 10.000 tegn. Generér lyden:
 
    ```bash
    pnpm podcast:generate -- "/sti/til/Podcast_Uge42_DA.txt" "public/audio/news/2026/week-42/Podcast_Uge42_DA.mp3"
