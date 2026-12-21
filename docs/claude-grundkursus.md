@@ -109,6 +109,7 @@ Efter kurset kan deltageren:
 | `claude-grundkursus-modul-1.md` … `-modul-8.md` | Fuldt lektionsindhold, ét dokument per modul |
 | `claude-grundkursus-casedata/` | Casens eksempeldata som kildetekst, med README |
 | `claude-grundkursus-quiz.md` | Den afsluttende quiz: bank, dækningsmatrix og regler |
+| `claude-grundkursus-produktionsplan.md` | Fem faser fra manuskript til udgivelse, med estimater og risici |
 
 **Status: alle otte moduler har fuldt lektionsindhold, og casens eksempeldata er skrevet** — 35 lektioner, ca. 250 minutter fordelt som
 25, 35, 25, 46, 30, 30, 30 og 31 minutter. Mangler før produktion: casens eksempeldata,
@@ -425,11 +426,15 @@ sig med tekst i version 1.
 
 ## Åbne beslutninger
 
+De fire, der blokerer produktionen, er samlet som B1-B4 i
+`docs/claude-grundkursus-produktionsplan.md`. Resten kan vente.
+
 - [ ] Endeligt prispunkt. Forslag: 299 kr. normal, 199 kr. intro.
 - [ ] Skal kurset sælges enkeltvis eller også indgå i en pakke med flagskibsforløbet?
 - [ ] Hvilke fire roller skal med i 8.1?
 - [ ] Overlapsanalyse mod `ai-i-praksis` – hvad skal flyttes eller skæres?
-- [ ] Hvem producerer casens eksempeldata (referater, henvendelser, politik, infobrev)?
+- [x] Casens eksempeldata er skrevet som kildetekst. Konverteringen til udgivelsesformat mangler.
+- [ ] **Hvem ejer produktionen?** Én person med mandat, ikke en arbejdsgruppe. Blokerer alt andet.
 - [ ] Hvem optager og redigerer videoerne, og hvornår?
 - [ ] Certifikatets visuelle design og verifikations-URL.
 - [ ] Opdateringskadence. **Anbefaling ændret til hver sjette uge.** Tre måneder gav fire ødelagte
