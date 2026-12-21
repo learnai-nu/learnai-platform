@@ -45,7 +45,7 @@ sprog, kontekst og jura, ikke på at skjule alternativet.
 - Slug: `claude-grundkursus`
 - Niveau: begynder – ingen teknisk baggrund
 - Pris: 299 kr. normalpris, 199 kr. intropris (bekræftes redaktionelt)
-- Varighed: ca. 222 minutter, 8 moduler, 24 lektioner
+- Varighed: ca. 250 minutter, 8 moduler, 35 lektioner
 - Format: skærmoptaget video i hver lektion (2-5 min) plus tekst og én øvelse, eget tempo
 - Certifikat: LearnAI.nu-certifikat ved gennemført forløb og bestået quiz
 - Quiz: 12 scenariebaserede spørgsmål, 70 procent for at bestå, ubegrænsede forsøg
@@ -99,6 +99,19 @@ Efter kurset kan deltageren:
 8. teste Claudes pålidelighed med en simpel eval på data, deltageren selv kender svaret på
 9. lægge en plan for de tre opgaver, der fremover løses med Claude
 
+## Dokumentoversigt
+
+| Dokument | Indhold |
+|---|---|
+| `claude-grundkursus.md` | Dette dokument: kontrakt, struktur, beslutninger, publiceringsport |
+| `claude-grundkursus-case.md` | Standardcasen Fællesorganisationen Nord |
+| `claude-grundkursus-changelog-review.md` | Changelog-gennemgang 21. december 2026 |
+| `claude-grundkursus-modul-1.md` … `-modul-8.md` | Fuldt lektionsindhold, ét dokument per modul |
+
+**Status: alle otte moduler har fuldt lektionsindhold** — 35 lektioner, ca. 250 minutter fordelt som
+25, 35, 25, 46, 30, 30, 30 og 31 minutter. Mangler før produktion: casens eksempeldata,
+fagredaktionel gennemgang, faktatjek af modul 6 og videooptagelser.
+
 ## Standardcase
 
 Kurset bruger én gennemgående case: **Fællesorganisationen Nord**, en fiktiv dansk
@@ -133,6 +146,8 @@ Sorteringsøvelsen i 1.3 er modulets vigtigste. De fleste nye brugere skriver ti
 søgefelt, og hele kursets værdi afhænger af, at den vane bliver brudt tidligt.
 
 ### Modul 2 – Den gode prompt (35 min)
+
+Fuldt lektionsindhold: `docs/claude-grundkursus-modul-2.md`.
 
 | Lektion | Indhold | Øvelse |
 |---|---|---|
@@ -194,6 +209,8 @@ Claude Code, Claude i Slack, Claude i Microsoft 365 og Claude i Chrome som selvs
 `claude.ai/design` lukkede 14. december 2026. Dybden ligger i 8.4.
 
 ### Modul 4 – Giv Claude struktur og hukommelse (46 min)
+
+Fuldt lektionsindhold: `docs/claude-grundkursus-modul-4.md`.
 
 | Lektion | Indhold | Øvelse |
 |---|---|---|
@@ -261,6 +278,8 @@ rådgivning, og det skal stå eksplicit i modulet.
 
 ### Modul 7 – Kontrol, kvalitet og evals (30 min)
 
+Fuldt lektionsindhold: `docs/claude-grundkursus-modul-7.md`.
+
 | Lektion | Indhold | Øvelse |
 |---|---|---|
 | 7.1 | Tre kontrolvaner: kend svaret, bed om kilder, test på noget du kan tjekke | Kør vanerne på kursets opgave |
@@ -276,6 +295,8 @@ Det er den eneste teknik i kurset, der giver deltageren et *målbart* grundlag f
 for en fornemmelse. Den hører hjemme i quizzen.
 
 ### Modul 8 – Fra kursus til hverdag (31 min)
+
+Fuldt lektionsindhold: `docs/claude-grundkursus-modul-8.md`.
 
 | Lektion | Indhold | Øvelse |
 |---|---|---|
@@ -413,7 +434,7 @@ sig med tekst i version 1.
 
 ## Publiceringsport
 
-- [ ] Alle 22 lektioner gennemlæst af dansk fagredaktør
+- [ ] Alle 35 lektioner gennemlæst af dansk fagredaktør
 - [ ] Alle prompts testet på aktuel Claude-model
 - [ ] Produktnavne og funktioner kontrolleret mod Anthropics dokumentation med dato
 - [ ] `claude.com/changelog` gennemgået inden for de seneste seks uger før publicering

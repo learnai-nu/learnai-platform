@@ -191,7 +191,7 @@ Besluttet 21. december 2026:
 - [x] Claude Sheets får en kort lektion. Tilføjet som **4.6** med fuldt lektionsindhold
 - [ ] Skal kurset nævne Claude Duet? Anbefaling: kun som én linje i 8.5
 
-Kurset er dermed 24 lektioner og ca. 222 minutter.
+Kurset er dermed 35 lektioner og ca. 250 minutter.
 
 Processændring:
 
