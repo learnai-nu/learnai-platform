@@ -231,6 +231,6 @@ describe('artikelsiden', () => {
 		expect(progressScript).toContain("completed.add(heading.id)");
 		expect(progressScript).toContain("heading.classList.toggle('is-read'");
 		expect(articleStyles).toContain('content: "✓"');
-		expect(articleStyles).toContain('background: var(--color-amber)');
+		expect(articleStyles).toContain('background: var(--color-accent)');
 	});
 });

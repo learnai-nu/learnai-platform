@@ -159,7 +159,7 @@
 	position: absolute;
 	inset: 0 auto 0 0;
 	width: .22rem;
-	background: var(--color-amber);
+	background: var(--color-accent);
 }
 .blue-orbit .article-audio-main { min-width: 0; }
 .blue-orbit .article-audio-intro {
@@ -171,7 +171,7 @@
 }
 .blue-orbit .article-audio-eyebrow {
 	margin: 0;
-	color: var(--color-amber);
+	color: var(--color-accent-light);
 	font-size: .62rem;
 	font-weight: 750;
 	letter-spacing: .1em;
@@ -238,7 +238,7 @@
 	border: 0;
 	appearance: none;
 	border-radius: var(--orbit-shape-full);
-	background: linear-gradient(90deg, var(--color-amber) var(--audio-progress), rgb(255 255 255 / 24%) var(--audio-progress));
+	background: linear-gradient(90deg, var(--color-accent) var(--audio-progress), rgb(255 255 255 / 24%) var(--audio-progress));
 	box-shadow: none;
 	cursor: pointer;
 }
@@ -248,7 +248,7 @@
 	appearance: none;
 	border: 2px solid var(--color-navy);
 	border-radius: 50%;
-	background: var(--color-amber);
+	background: var(--color-accent);
 }
 .blue-orbit .article-audio-actions {
 	display: grid;
@@ -268,9 +268,9 @@
 .blue-orbit .article-audio-speed button.is-active { background: rgb(255 255 255 / 12%); color: var(--color-paper); }
 .blue-orbit .article-audio button:focus-visible,
 .blue-orbit .article-audio input:focus-visible,
-.blue-orbit .article-audio a:focus-visible { outline: 3px solid var(--color-amber); outline-offset: 3px; }
+.blue-orbit .article-audio a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
 .blue-orbit .article-audio-download { color: var(--color-greige-300); font-size: .68rem; white-space: nowrap; }
-.blue-orbit .article-audio-error { grid-column: 1 / -1; margin: 0; color: var(--color-amber); font-size: .82rem; }
+.blue-orbit .article-audio-error { grid-column: 1 / -1; margin: 0; color: var(--color-accent-light); font-size: .82rem; }
 .blue-orbit .article-audio audio { display: none; }
 
 .blue-orbit .article-toc {
@@ -352,15 +352,15 @@
 
 .blue-orbit .article-toc li.is-read > a { color: var(--color-greige-800); }
 .blue-orbit .article-toc li.is-read::before {
-	border-color: var(--color-amber);
-	background: var(--color-amber);
+	border-color: var(--color-accent);
+	background: var(--color-accent);
 }
 
 .blue-orbit .article-time-left {
 	margin: 1.25rem 0 0;
 	padding-top: 1rem;
 	border-top: 1px solid var(--color-greige-300);
-	color: var(--color-amber-text);
+	color: var(--color-accent-text);
 	font-size: .78rem;
 	font-weight: 650;
 }
@@ -429,9 +429,9 @@
 }
 .blue-orbit .article-content.has-reading-rail .article-body h2.is-read::before {
 	content: "✓";
-	border-color: var(--color-amber);
-	background: var(--color-amber);
-	box-shadow: 0 5px 14px rgb(185 139 78 / 22%);
+	border-color: var(--color-accent);
+	background: var(--color-accent);
+	box-shadow: 0 5px 14px rgb(15 139 141 / 22%);
 }
 .blue-orbit .article-body h3 {
 	margin: 2.4rem 0 .8rem;
@@ -505,7 +505,7 @@
 .blue-orbit .chatgpt-timeline-header { max-width: 39rem; }
 .blue-orbit .chatgpt-timeline-kicker {
 	margin: 0 0 .55rem;
-	color: var(--color-amber);
+	color: var(--color-accent-light);
 	font: 750 .68rem/1.3 var(--type-family-sans);
 	letter-spacing: .1em;
 	text-transform: uppercase;
@@ -540,8 +540,8 @@
 	font: 650 .74rem/1 var(--type-family-sans);
 }
 .blue-orbit .chatgpt-timeline-filters button.is-active {
-	border-color: var(--color-amber);
-	background: var(--color-amber);
+	border-color: var(--color-accent-light);
+	background: var(--color-accent-light);
 	color: var(--color-navy);
 }
 .blue-orbit .chatgpt-timeline-track {
@@ -552,7 +552,7 @@
 	gap: .4rem;
 	padding: 1.2rem 0 .5rem;
 	overflow-x: auto;
-	scrollbar-color: var(--color-amber) rgb(255 255 255 / 12%);
+	scrollbar-color: var(--color-accent) rgb(255 255 255 / 12%);
 }
 .blue-orbit .chatgpt-timeline-track::before {
 	content: "";
@@ -588,7 +588,7 @@
 	box-shadow: 0 0 0 1px rgb(255 255 255 / 35%);
 }
 .blue-orbit .chatgpt-milestone span {
-	color: var(--color-amber);
+	color: var(--color-accent);
 	font: 750 .7rem/1 var(--type-family-sans);
 }
 .blue-orbit .chatgpt-milestone strong {
@@ -597,8 +597,8 @@
 .blue-orbit .chatgpt-milestone:hover,
 .blue-orbit .chatgpt-milestone.is-active { color: var(--color-paper); }
 .blue-orbit .chatgpt-milestone.is-active::before {
-	background: var(--color-amber);
-	box-shadow: 0 0 0 4px rgb(185 139 78 / 24%);
+	background: var(--color-accent);
+	box-shadow: 0 0 0 4px rgb(15 139 141 / 24%);
 }
 .blue-orbit .chatgpt-timeline-detail {
 	display: grid;
@@ -610,7 +610,7 @@
 }
 .blue-orbit .chatgpt-timeline-date {
 	margin: 0 0 .4rem;
-	color: var(--color-amber);
+	color: var(--color-accent);
 	font: 700 .7rem/1.3 var(--type-family-sans);
 	letter-spacing: .06em;
 	text-transform: uppercase;
@@ -630,12 +630,12 @@
 }
 .blue-orbit .chatgpt-timeline-detail aside {
 	padding-left: 1.15rem;
-	border-left: 2px solid var(--color-amber);
+	border-left: 2px solid var(--color-accent);
 }
 .blue-orbit .chatgpt-timeline-detail aside > span {
 	display: block;
 	margin-bottom: .35rem;
-	color: var(--color-amber);
+	color: var(--color-accent);
 	font: 750 .65rem/1.3 var(--type-family-sans);
 	letter-spacing: .08em;
 	text-transform: uppercase;
@@ -677,7 +677,7 @@
 	text-transform: uppercase;
 }
 .blue-orbit .article-body .article-trust-label + h2 { margin-top: 0; }
-.blue-orbit .article-body .article-trust-label.is-analysis { color: var(--color-amber-text); }
+.blue-orbit .article-body .article-trust-label.is-analysis { color: var(--color-accent-text); }
 .blue-orbit .article-body .article-trust-label.is-practice { color: var(--color-navy-mid); }
 
 @media (max-width: 940px) {
@@ -797,11 +797,11 @@
 	gap: 2rem;
 	margin-top: 3rem;
 	padding: clamp(1.5rem, 4vw, 2.25rem);
-	border-top: 3px solid var(--color-amber);
+	border-top: 3px solid var(--color-accent);
 	background: var(--color-navy);
 	color: var(--color-paper);
 }
-.article-brief-label { margin: 0 0 .5rem; color: var(--color-amber); font-size: .7rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+.article-brief-label { margin: 0 0 .5rem; color: var(--color-accent); font-size: .7rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
 .article-brief-cta h2 { margin: 0 0 .55rem; color: inherit; font-size: clamp(1.55rem, 3vw, 2.05rem); }
 .article-brief-cta p:last-child { margin: 0; color: var(--color-greige-300); line-height: 1.5; }
 .article-brief-cta .button { white-space: nowrap; background: var(--color-paper); color: var(--color-navy); }

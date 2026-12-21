@@ -58,7 +58,7 @@
 	width: .45rem;
 	height: .45rem;
 	border-radius: 50%;
-	background: var(--color-amber);
+	background: var(--color-accent);
 	content: '';
 }
 

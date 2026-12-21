@@ -129,7 +129,8 @@
 	margin: clamp(2rem, 4vw, 3rem);
 	padding: 1.5rem;
 	border: 1px solid var(--brand-ink);
-	background: var(--brand-signal);
+	background: var(--color-accent-strong);
+	color: #ffffff;
 	box-shadow: 10px 10px 0 var(--brand-ink);
 	transform: rotate(1.5deg);
 }
@@ -264,7 +265,7 @@
 	background: var(--brand-card);
 }
 
-.course-lesson-sidebar-head { padding: 1.25rem; border-bottom: 1px solid var(--brand-ink); background: var(--brand-signal); }
+.course-lesson-sidebar-head { padding: 1.25rem; border-bottom: 1px solid var(--brand-ink); background: var(--color-accent-soft); }
 .course-lesson-sidebar-head a { display: inline-block; margin-bottom: 2rem; font-size: var(--type-small-size); font-weight: 650; }
 .course-lesson-sidebar-head p { margin: 0 0 .5rem; font-family: var(--type-family-mono); font-size: var(--type-label-size); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
 .course-lesson-sidebar-head strong { display: block; line-height: 1.35; }
@@ -282,10 +283,10 @@
 .course-lesson-content .content-callout { border: 1px solid var(--brand-ink); border-left: .5rem solid var(--brand-action); border-radius: 0; background: var(--brand-action-soft); color: var(--brand-ink); }
 .course-lesson-content .content-checklist { gap: 0; border-top: 1px solid var(--brand-rule); }
 .course-lesson-content .content-checklist li { padding: .9rem 0 .9rem 2.3rem; border-bottom: 1px solid var(--brand-rule); }
-.course-lesson-content .content-checklist li::before { top: .95rem; border: 1px solid var(--brand-ink); border-radius: 0; background: var(--brand-signal); color: var(--brand-ink); }
+.course-lesson-content .content-checklist li::before { top: .95rem; border: 1px solid var(--brand-ink); border-radius: 0; background: var(--color-accent-soft); color: var(--brand-ink); }
 
 .prompt-workbench { margin: .5rem 0; border: 1px solid var(--brand-ink); background: var(--brand-card); box-shadow: 7px 7px 0 var(--brand-ink); }
-.prompt-workbench-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1rem; border-bottom: 1px solid var(--brand-ink); background: var(--brand-signal); }
+.prompt-workbench-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1rem; border-bottom: 1px solid var(--brand-ink); background: var(--color-accent-soft); }
 .prompt-workbench-label { margin: 0; }
 .prompt-copy-button { min-height: 2.25rem; padding: .35rem .7rem; border: 1px solid var(--brand-ink); background: var(--brand-card); color: var(--brand-ink); font-size: var(--type-small-size); font-weight: 700; cursor: pointer; }
 .prompt-copy-button:hover,

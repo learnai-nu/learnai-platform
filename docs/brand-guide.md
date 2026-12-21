@@ -10,11 +10,11 @@ Visuel udgave: se den publicerede brand guide-artifact (link i sessionen).
 
 - **Fladen er altid lys** — hvid eller papir `#F5F3EE` — og teksten altid mørk. Ingen mørke sektioner.
 - Blå bærer **handling**: knapper, links, fremdrift, status.
-- Amber bærer **stemme**: emneetiketter, eyebrow-streger, den ene menneskelige CTA per side.
+- Teal bærer **stemme**: emneetiketter, eyebrow-streger, den ene menneskelige CTA per side.
 - Navy bærer **blæk**: store tal, logo og den ene tynde annoncebar — ikke sektionsbunde.
-- En overskrift er aldrig blå, og man klikker aldrig på noget amber i en læringsflade.
+- En overskrift er aldrig blå, og man klikker aldrig på noget teal i en læringsflade.
 
-Fremhævning sker ved at skifte hvid til papir eller sand `#FBF1DC`, eller ved en 1 px amber-kant om
+Fremhævning sker ved at skifte hvid til papir eller teal-tone `#E3F4F3`, eller ved en 1 px teal-kant om
 kortet — aldrig ved at slukke lyset.
 
 ## 2. Farver
@@ -28,10 +28,11 @@ kortet — aldrig ved at slukke lyset.
 | `highlight-blue` | `#3688F8` | Fokusring (25 %), hårlinjer. Ikke tekst på hvid | AIL, aflæst |
 | `light-blue` | `#97C0F9` | Kanter, tekst på mørke billeder | AIL, aflæst |
 | `badge-soft` | `#E8F1FE` | Blå på blød bund: status, tal-cirkler | AIL, afledt |
-| `amber` | `#B98B4E` | Flader og streger. Ikke tekst på hvid (3,0:1) | angst.dk, aflæst |
-| `amber-text` | `#8A6534` | Amber som tekst på lyst (5,1:1) | afledt |
-| `amber-light` | `#D4AA6E` | Amber på navy | angst.dk, aflæst |
-| `sand` | `#FBF1DC` | Bløde varme felter, noter | angst.dk, aflæst |
+| `accent` | `#0F8B8D` | Teal: streger, prikker, kanter. Ikke brødtekst på hvid | valgt dec. 2026 |
+| `accent-strong` | `#0B6E70` | Fyldte teal-flader med hvid tekst (kursusbog, badges) | valgt dec. 2026 |
+| `accent-text` | `#0B6E70` | Teal som tekst på lyst | valgt dec. 2026 |
+| `accent-light` | `#5FC4C3` | Teal på navy og mørke flader | valgt dec. 2026 |
+| `accent-soft` | `#E3F4F3` | Bløde felter, noter, prompt-værkstedets top | valgt dec. 2026 |
 | `paper` | `#F5F3EE` | Sektionsbund, tekst på navy | angst.dk, aflæst |
 | `greige-300` | `#E7E5E3` | Eneste kantfarve på lyse flader | AIL, aflæst |
 | `greige-700/800/950` | `#57554F` / `#3A3833` / `#1C1B17` | Sekundær tekst / brødtekst / overskrifter | 950 aflæst, øvrige afledt |
@@ -51,7 +52,7 @@ Brug `font-optical-sizing: auto` på Fraunces.
 | H3 / kort | Geist | 20 / 26 | 22 / 28 | 700 |
 | Manchet | Geist | 17 / 27 | 19 / 30 | 400 |
 | Brød | Geist | 16 / 25 | 16 / 25 | 400 |
-| Eyebrow | Geist | 13 / 18 | 13 / 18 | 700, versaler, amber streg + blå tekst |
+| Eyebrow | Geist | 13 / 18 | 13 / 18 | 700, versaler, teal streg + blå tekst |
 | Tal og priser | Fraunces | 26 / 32 | 32 / 38 | 500 |
 
 Angst.dk's Manrope er et gyldigt alternativ til Geist — vælg ét, ikke begge.
@@ -63,21 +64,21 @@ Angst.dk's Manrope er et gyldigt alternativ til Geist — vælg ét, ikke begge.
 - Radius: 16 px kort (18–20 px på store), 999 px knapper og tags, 28 px dialoger.
 - Kant: 1 px `greige-300`, aldrig 2 px.
 - Sektionens faste anslag: eyebrow → overskrift → manchet → 48 px → indhold.
-- Bølgestregen (angst.dk's `wave-divider`, amber ved 55 %) bruges ved bløde emneskift, ikke overalt.
-- Sektionsbunde veksler mellem hvid og papir `#F5F3EE`; sand `#FBF1DC` til enkeltstående noter.
+- Bølgestregen (angst.dk's `wave-divider`, teal ved 55 %) bruges ved bløde emneskift, ikke overalt.
+- Sektionsbunde veksler mellem hvid og papir `#F5F3EE`; teal-tone `#E3F4F3` til enkeltstående noter.
 - Ingen mørke sektioner. Annoncebaren (ca. 40 px) er systemets eneste mørke flade.
 
 ## 5. Komponenter
 
 - Alt interaktivt er fuldt afrundet; alt indholdsbærende har 16 px radius.
-- Knapper: blå primær (produkt og forløb), amber til den ene menneskelige handling per side,
+- Knapper: blå primær (produkt og forløb), teal til den ene menneskelige handling per side,
   greige sekundær, ghost til navigation. To primære knapper ved siden af hinanden er en fejl.
 - Fokusring overalt: `0 0 0 3px rgb(54 136 248 / 25%)`.
-- Etiketter: amber-tag = emne, blåt tag = status/position i forløb.
+- Etiketter: teal-tag = emne, blåt tag = status/position i forløb.
 - Fremdrift: cirkler med light-blue kant, aktivt trin fyldt navy. Store fortællende trin bruger
   Fraunces-tal (01–04).
 - Emnekort (genkendelse) har ingen knapper.
-- Fremhævede kort er hvide med 1 px amber-kant og et Fraunces-tal i navy — ikke mørke kort.
+- Fremhævede kort er hvide med 1 px teal-kant og et Fraunces-tal i navy — ikke mørke kort.
 
 ## 6. Sprog
 
@@ -102,11 +103,12 @@ modelnavne som salgsargument, løfter uden modtager, konkurrerende CTA'er.
   --color-navy-mid:  #24446B;
   --color-deep-blue: #001E40;
 
-  /* Stemme */
-  --color-amber:       #B98B4E;
-  --color-amber-text:  #8A6534;
-  --color-amber-light: #D4AA6E;
-  --color-sand:        #FBF1DC;
+  /* Stemme — teal (erstattede amber i dec. 2026) */
+  --color-accent:        #0F8B8D;
+  --color-accent-strong: #0B6E70;
+  --color-accent-text:   #0B6E70;
+  --color-accent-light:  #5FC4C3;
+  --color-accent-soft:   #E3F4F3;
 
   /* Grund */
   --color-paper:      #F5F3EE;
@@ -136,7 +138,7 @@ modelnavne som salgsargument, løfter uden modtager, konkurrerende CTA'er.
   --brand-action: var(--color-primary-blue);
   --brand-ink:    var(--color-greige-950);
   --brand-paper:  var(--color-paper);
-  --brand-signal: var(--color-amber);
+  --brand-signal: var(--color-accent);
   --brand-rule:   var(--color-greige-300);
 }
 ```
