@@ -88,6 +88,9 @@ describe('demo front page', () => {
 		expect(demoHome).toContain('href={`/demo-site${freeCoursePath()}`}');
 		expect(demoHome).not.toMatch(/ai-for-ledere|ai-i-arbejdet|pris|venteliste/i);
 		expect(publicHome).not.toContain('/kurser');
+		expect(demoHome).toContain('Claude-kursus');
+		expect(demoHome).toContain('Kommer snart');
+		expect(publicHome).not.toContain('Claude-kursus');
 	});
 });
 
