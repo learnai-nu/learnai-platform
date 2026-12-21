@@ -12,7 +12,7 @@ export const prerender = true;
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="robots" content="noindex, nofollow, noarchive" />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-		<title>Claude-kursus kommer snart — LearnAI.nu</title>
+		<title>LearnAI.nu</title>
 		<style>
 			:root { --ink: #16283f; --paper: #f5f3ee; }
 			* { margin: 0; box-sizing: border-box; }
@@ -23,22 +23,12 @@ export const prerender = true;
 			.logo rect { fill: var(--ink); }
 			.logo path { fill: none; stroke: var(--paper); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 			.logo span span { color: #004fa6; }
-			.splash { display: grid; justify-items: center; gap: clamp(28px, 6vw, 44px); text-align: center; }
-			.soon { display: grid; justify-items: center; gap: 14px; }
-			.soon-badge { padding: 6px 12px; border: 1px solid #c8872f; border-radius: 999px; color: #8a4f0e; font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-			.soon h1 { font-size: clamp(2.25rem, 9vw, 4rem); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; }
 		</style>
 	</head>
 	<body>
-		<main class="splash">
-			<p class="logo">
-				<svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="3"></rect><path d="m10 15 7 7-7 7M21 29h13"></path></svg>
-				<span>LearnAI<span>.nu</span></span>
-			</p>
-			<div class="soon">
-				<h1>Claude-kursus</h1>
-				<p class="soon-badge">Kommer snart</p>
-			</div>
-		</main>
+		<h1 class="logo">
+			<svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="3"></rect><path d="m10 15 7 7-7 7M21 29h13"></path></svg>
+			<span>LearnAI<span>.nu</span></span>
+		</h1>
 	</body>
 </html>

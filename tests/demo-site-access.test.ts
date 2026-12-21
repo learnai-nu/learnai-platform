@@ -10,8 +10,6 @@ describe('private demo site', () => {
 		expect(home).toContain('LearnAI<span>.nu</span>');
 		expect(home).toContain('noindex, nofollow, noarchive');
 		expect(home).not.toContain('BlueOrbitLayout');
-		expect(home).toContain('Claude-kursus');
-		expect(home).toContain('Kommer snart');
 	});
 
 	it('protects the demo with server-only settings and an HttpOnly cookie', () => {

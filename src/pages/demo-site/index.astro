@@ -28,6 +28,14 @@ const status = Astro.url.searchParams.get('status');
 			</div>
 			<OrbitButton href={`/demo-site${freeCoursePath()}`} size="large" arrow analyticsEvent={ANALYTICS_EVENTS.primaryCtaClicked} analyticsSource="home_course" analyticsDetail="free_course">Start kurset</OrbitButton>
 		</section>
+		<section class="orbit-final-cta demo-course-cta demo-course-soon" aria-labelledby="demo-course-soon-heading">
+			<div>
+				<p class="orbit-section-kicker">Nyt kursus</p>
+				<h2 id="demo-course-soon-heading">Claude-kursus</h2>
+				<p class="demo-course-lead">Lær at bruge Claude i dit daglige arbejde.</p>
+			</div>
+			<span class="demo-course-badge">Kommer snart</span>
+		</section>
 		<ThisWeek />
 		<LearningModel />
 		<HomeAuthor />
