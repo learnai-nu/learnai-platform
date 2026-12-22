@@ -1,0 +1,21 @@
+id;dato;emne;henvendelse;facit_primaer;facit_sekundaer;prioritet;besvaret
+1;03-09;Kontingentopkrævning;"Vi har modtaget to opkrævninger for samme kvartal. Kan I se, om der er sket en fejl?";Kontingent;;Høj;Ja
+2;03-09;Tilmelding temadag;"Er der stadig pladser på temadagen i oktober, og kan vi tilmelde to personer?";Arrangementer;;Normal;Ja
+3;04-09;Kan ikke logge ind;"Jeg kan ikke logge ind på medlemssiden. Har prøvet at nulstille kodeord to gange.";Teknisk support;;Høj;Ja
+4;05-09;Opsigelse og restance;"Vi ønsker at opsige medlemskabet ved årsskiftet. Samtidig har vi et spørgsmål til den restance, I har sendt rykker på.";Medlemskab;Kontingent;Høj;Nej
+5;08-09;Spørgsmål til nyhedsbrev;"Kan I fjerne min kollega fra nyhedsbrevet? Vedkommende er stoppet.";Andet;;Lav;Ja
+6;09-09;Pressehenvendelse;"Journalist fra et fagblad søger kommentar til jeres seneste analyse. Deadline i morgen.";Presse;;Høj;Ja
+7;10-09;Faktura og deltagerliste;"Vi mangler en faktura for temadagen, og vi vil gerne have deltagerlisten tilsendt.";Arrangementer;Kontingent;Normal;Ja
+8;11-09;Ændring af kontaktperson;"Vores kontaktperson er skiftet. Hvordan opdaterer vi det?";Medlemskab;;Lav;Ja
+9;12-09;Kontingentsats 2027;"Hvornår kender vi kontingentsatserne for næste år?";Kontingent;;Normal;Nej
+10;15-09;Afbud temadag;"Vi må desværre melde afbud til temadagen. Får vi beløbet refunderet?";Arrangementer;;Normal;Ja
+11;16-09;Fejl i medlemsoversigt;"Der står tre medarbejdere på vores medlemsoversigt, som ikke længere er ansat. Samtidig mangler der to nye.";Medlemskab;Teknisk support;Normal;Nej
+12;17-09;Materiale til generalforsamling;"Hvornår udsendes materialet til generalforsamlingen?";Arrangementer;;Normal;Ja
+13;18-09;Kan ikke hente dokument;"Linket til vejledningen i jeres seneste nyhedsbrev virker ikke.";Teknisk support;;Normal;Ja
+14;19-09;Medlemskab for datterselskab;"Vi har oprettet et datterselskab. Skal det have selvstændigt medlemskab, og hvad koster det?";Medlemskab;Kontingent;Normal;Nej
+15;22-09;Interview til podcast;"Vil en af jeres fagfolk medvirke i en podcast om branchen?";Presse;;Lav;Nej
+16;23-09;Rykker modtaget ved en fejl;"Vi har fået rykker, men betalte for tre uger siden. Bilag vedhæftet.";Kontingent;;Høj;Ja
+17;24-09;Tilmelding og særlige behov;"Vi tilmelder en deltager til temadagen, som har brug for glutenfri forplejning og kørestolsadgang.";Arrangementer;;Normal;Ja
+18;25-09;Spørgsmål til vedtægter;"Hvor finder vi de gældende vedtægter?";Andet;;Lav;Ja
+19;26-09;Adgang for ny medarbejder;"Ny medarbejder skal have adgang til medlemssiden. Skal vi oprette vedkommende selv?";Teknisk support;Medlemskab;Normal;Nej
+20;29-09;Klage over arrangement;"Vi var utilfredse med temadagen i september. Lokalet var for lille, og programmet skred. Vi overvejer, om vi får nok for kontingentet.";Arrangementer;Kontingent;Høj;Nej
