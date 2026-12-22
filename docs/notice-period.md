@@ -48,6 +48,8 @@ Work er lukket med to uafhængige låse:
 
 Rul ikke hele backuppen tilbage: Værktøjer, det gratis kursus og de 15 prompts er skrevet til privat brug, og de gamle tekster ville overskrive dem.
 
+Tre guides er skrevet til den private indgang og er ikke omfattet af backuppen: madplan, træningsmakker og spil til børn (`20261222120000_everyday_guides.sql`).
+
 ## Ikke dækket
 
 - Podcastens lydfil kan stadig nævne business- og marketingnyheder, fordi `scripts/generate-weekly-podcast.mjs` bygger på hele nyhedspakken. Pakken skal laves uden de to spor, eller manuskriptet skal tjekkes, før lyden genereres.

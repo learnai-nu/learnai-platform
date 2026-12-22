@@ -21,13 +21,12 @@ describe('menugrupper', () => {
 		expect(learnPage).toContain("if (!selectedType) contentQuery = contentQuery.in('type', ['article', 'guide', 'news'])");
 	});
 
-	it('offers direct buttons for news and prompts only during the notice period', () => {
-		for (const type of ['news', 'prompt']) {
+	it('offers direct buttons for news, guides and prompts', () => {
+		for (const type of ['news', 'guide', 'prompt']) {
 			expect(learnPage).toContain(`href: '/laer?type=${type}'`);
 		}
 		expect(learnPage).toContain('aria-label="Filtrér indholdstype"');
 		expect(learnPage).not.toContain("href: '/laer?type=article'");
-		expect(learnPage).not.toContain("href: '/laer?type=guide'");
 	});
 });
 
