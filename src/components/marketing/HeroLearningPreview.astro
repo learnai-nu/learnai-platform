@@ -5,10 +5,10 @@ import { ANALYTICS_EVENTS } from '../../lib/analytics/events';
 
 <section class="orbit-hero">
 	<div class="orbit-hero-copy">
-		<p class="orbit-eyebrow">AI til dit arbejde</p>
-		<h1>Få AI til at fungere <em>i dit arbejde.</em></h1>
+		<p class="orbit-eyebrow">AI til din hverdag</p>
+		<h1>Få AI til at fungere <em>i din hverdag.</em></h1>
 		<p class="orbit-hero-lead">
-			Praktiske guides, brugbare prompts og ugens AI-nyheder på dansk.
+			Ugens AI-nyheder, brugbare prompts og et gratis begynderkursus på dansk.
 			Uden hype og unødvendig teknik.
 		</p>
 		<div class="orbit-hero-actions">
@@ -20,7 +20,7 @@ import { ANALYTICS_EVENTS } from '../../lib/analytics/events';
 				analyticsSource="home_hero"
 				analyticsDetail="prompts"
 			>Find en prompt</OrbitButton>
-			<OrbitButton href="/laer" variant="text" size="large">Læs guides</OrbitButton>
+			<OrbitButton href="/laer?type=news" variant="text" size="large">Læs ugens nyheder</OrbitButton>
 		</div>
 		<p class="orbit-proof-line">Gratis og på dansk</p>
 	</div>
@@ -40,20 +40,20 @@ import { ANALYTICS_EVENTS } from '../../lib/analytics/events';
 					maxlength="120"
 					autocomplete="off"
 					enterkeyhint="search"
-					placeholder="Fx mødereferat, e-mail eller Excel"
+					placeholder="Fx madplan, rejse eller et svært brev"
 				/>
 				<button type="submit" aria-label="Find hjælp til opgaven">
 					<span>Find hjælp</span>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
 				</button>
 			</div>
-			<p class="task-hint">Vi finder prompts og guides, der passer.</p>
+			<p class="task-hint">Vi finder prompts og nyheder, der passer.</p>
 			<div class="task-suggestions">
 				<p>Eller start med</p>
 				<ul>
-					<li><a href="/laer?type=prompt">Skriv et bedre udkast</a></li>
-					<li><a href="/laer?type=prompt">Analysér et dokument</a></li>
-					<li><a href="/mentor">Forbered et møde</a></li>
+					<li><a href="/laer/planlaeg-dag-uge">Planlæg ugen</a></li>
+					<li><a href="/laer/eli5-forklar-simpelt">Forklar noget simpelt</a></li>
+					<li><a href="/laer/beslutningshjaelp">Træf en beslutning</a></li>
 				</ul>
 			</div>
 		</form>
@@ -61,5 +61,5 @@ import { ANALYTICS_EVENTS } from '../../lib/analytics/events';
 </section>
 
 <aside class="orbit-principle" aria-label="LearnAI's princip">
-	<p>Start med opgaven. Brug kun den AI-viden, der bringer arbejdet videre.</p>
+	<p>Start med det, du vil have gjort. Brug kun den AI-viden, der hjælper dig videre.</p>
 </aside>

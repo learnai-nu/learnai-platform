@@ -67,3 +67,13 @@ export const latestEpisode: WeeklyEpisode = {
 export function formatMinutes(seconds: number): string {
 	return `${Math.round(seconds / 60)} min.`;
 }
+
+/**
+ * During the notice period the business and marketing tracks are not shown
+ * (their articles are unpublished), so links to them are left out as well.
+ */
+const NOTICE_PERIOD_HIDDEN_TRACKS = new Set(['business', 'marketing']);
+
+export function visibleTopics(topics: EpisodeTopic[]) {
+	return topics.filter((topic) => !NOTICE_PERIOD_HIDDEN_TRACKS.has(topic.label.trim().toLowerCase()));
+}

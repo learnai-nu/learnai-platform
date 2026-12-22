@@ -1,5 +1,6 @@
 import { defineMiddleware } from 'astro:middleware';
 import { DEMO_COOKIE_NAME, DEMO_REWRITE_HEADER, isValidDemoCookie } from './lib/demo-site/access';
+import { isNoticePeriodClosed } from './lib/demo-site/notice-period';
 
 const STATIC_ASSET = /\.(?:avif|css|gif|ico|jpe?g|js|json|m4a|mp3|png|svg|webmanifest|webp|woff2?)$/i;
 const INTERNAL_PREFIXES = ['/admin', '/api/admin', '/auth', '/login'];
@@ -37,6 +38,11 @@ export const onRequest = defineMiddleware(async (context, next) => {
 	}
 
 	const authorized = isValidDemoCookie(context.cookies.get(DEMO_COOKIE_NAME)?.value);
+
+	if (isNoticePeriodClosed(pathname)) {
+		if (pathname.startsWith('/api/')) return new Response('Not found', { status: 404 });
+		return redirect(authorized ? '/demo-site' : '/');
+	}
 
 	// The rewrite header is only a loop guard for /demo-site/[...path]. Anyone can send
 	// it, so it never grants access on its own: the demo cookie must be valid too.

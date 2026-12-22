@@ -34,10 +34,11 @@ describe('LearnAI private demo homepage', () => {
 
 	it('keeps the public navigation connected to real platform routes', () => {
 		// The routes live in one module that header, dock and drawer all read.
-		expect(siteNav).toContain("href: '/laer'");
-		expect(siteNav).not.toContain("'/kurser");
+		expect(siteNav).toContain("href: '/laer?type=news'");
+		// Only the free course may be linked; nothing aimed at professional use.
+		expect(siteNav).toContain("href: '/kurser/ai-i-praksis-dit-foerste-kursus'");
+		expect(siteNav).not.toMatch(/ai-for-ledere|ai-i-arbejdet|'\/mentor'|'\/use-cases'|'\/events'/);
 		expect(siteNav).toContain("href: '/laer?type=prompt'");
-		expect(siteNav).toContain("href: '/mentor'");
 		expect(siteNav).toContain("label: 'Find en prompt'");
 		expect(header).toContain("import {");
 		expect(header).toContain("from '../../lib/navigation/site-nav'");
@@ -89,7 +90,7 @@ describe('LearnAI private demo homepage', () => {
 		expect(learningModel.match(/<a class="orbit-need-card/g)).toHaveLength(3);
 		expect(learningModel).toContain('>Lær<');
 		expect(learningModel).toContain('>Løs<');
-		expect(learningModel).toContain('>Spørg<');
+		expect(learningModel).toContain('>Følg med<');
 		expect(learningModel).not.toContain('&gt;');
 	});
 

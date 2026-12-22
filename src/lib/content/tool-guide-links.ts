@@ -26,7 +26,15 @@ const toolSlugsByGuide: Record<string, string[]> = {
 	'ai-guide-mus-samtaler': ['chatgpt', 'microsoft-copilot', 'claude-anthropic'],
 };
 
+/**
+ * The guides are unpublished during the notice period (they are written for
+ * professional use), so the tools catalogue links to none of them. Flip this
+ * back when the guides are published again.
+ */
+const GUIDES_PUBLISHED = false;
+
 export function guideLinkForTool(slug: string): GuideLink | null {
+	if (!GUIDES_PUBLISHED) return null;
 	return guideLinksByTool[slug] ?? null;
 }
 

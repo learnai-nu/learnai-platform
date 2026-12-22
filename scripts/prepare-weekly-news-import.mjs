@@ -31,7 +31,28 @@ const categories = [
 ];
 
 const packageFiles = new Set(await readdir(packageDir));
+// Notice period (agreement of 1 December 2026): no business or marketing
+// tracks, and no advice aimed at companies, are published on LearnAI.
+const NOTICE_PERIOD_SKIPPED_CATEGORIES = new Set(['marketing', 'business']);
+const ADVISORY_HEADING = /^(#{2,3}) (?:Hvad det betyder for jer|Hvad man kan gøre nu|Hvad betyder det for læseren\??|Hvad betyder det for dig\??|What it means for you|What you can do now|What does it mean for the reader\??)\s*$/;
+
+function withoutAdvice(markdown) {
+	const kept = [];
+	let skipLevel = null;
+	for (const line of markdown.split('\n')) {
+		const heading = line.match(/^(#{1,6}) /);
+		if (heading && skipLevel !== null && heading[1].length <= skipLevel) skipLevel = null;
+		if (skipLevel === null && ADVISORY_HEADING.test(line)) {
+			skipLevel = line.match(ADVISORY_HEADING)[1].length;
+			continue;
+		}
+		if (skipLevel === null) kept.push(line);
+	}
+	return kept.join('\n').trim();
+}
+
 const includedCategories = categories.filter((category) => {
+	if (NOTICE_PERIOD_SKIPPED_CATEGORIES.has(category.key)) return false;
 	const daFile = `${category.file}_DA.md`;
 	const enFile = `${category.file}_EN.md`;
 	const hasDa = packageFiles.has(daFile);
@@ -71,9 +92,9 @@ function summary(markdown) {
 
 function body(markdown) {
 	const withoutPreamble = markdown.replace(/[\s\S]*?^## (?:Indhold|Contents)\n(?:[\s\S]*?)(?=^## )/m, '');
-	return withoutPreamble
+	return withoutAdvice(withoutPreamble
 		.replace(/^## (?:Kilder|Sources)[\s\S]*$/m, '')
-		.trim();
+		.trim());
 }
 
 function parseSources(markdown) {
