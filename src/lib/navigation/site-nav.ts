@@ -42,9 +42,10 @@ export const menuGroups: NavGroup[] = [
 	{
 		label: 'Kom i gang',
 		heading: 'Brug AI i din hverdag',
-		intro: 'Et gratis begynderkursus, prompts og det rigtige værktøj.',
+		intro: 'Et gratis begynderkursus, guides, prompts og det rigtige værktøj.',
 		items: [
 			{ label: 'Gratis minikursus', description: 'AI i praksis på cirka en time', href: '/kurser/ai-i-praksis-dit-foerste-kursus', section: '/kurser' },
+			{ label: 'Guides til hverdagen', description: 'Madplan, træning og spil til børnene', href: '/laer?type=guide', section: '/laer', type: 'guide' },
 			{ label: 'Prompts', description: 'Skabeloner, du kan bruge direkte', href: '/laer?type=prompt', section: '/laer', type: 'prompt' },
 			{ label: 'Værktøjer', description: 'Find AI-værktøjet til opgaven', href: '/tools', section: '/tools' },
 		],

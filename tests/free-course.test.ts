@@ -137,3 +137,18 @@ describe('notice period', () => {
 		}
 	});
 });
+
+describe('everyday guides', () => {
+	const migration = readFileSync(new URL('../supabase/migrations/20261222120000_everyday_guides.sql', import.meta.url), 'utf8');
+
+	it('are private-only and never about work', () => {
+		expect(migration.match(/array\['private'\]/g)).toHaveLength(3);
+		expect(migration).not.toMatch(/virksomhed|kolleg|medarbejder|kunde|ledere|på jobbet|arbejdsplads|arbejdsopgave/i);
+	});
+
+	it('keep the safety advice on allergies, injuries and children’s data', () => {
+		expect(migration).toContain('Læs varedeklarationen hver gang');
+		expect(migration).toContain('AI er ikke læge eller fysioterapeut');
+		expect(migration).toContain('Skriv ikke børnenes fulde navne');
+	});
+});

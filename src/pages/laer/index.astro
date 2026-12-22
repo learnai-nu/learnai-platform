@@ -36,17 +36,20 @@ const typeLabels = {
 const filters = [
 	{ value: '', label: 'Alle', href: '/laer' },
 	{ value: 'news', label: 'Nyheder', href: '/laer?type=news' },
+	{ value: 'guide', label: 'Guides', href: '/laer?type=guide' },
 	{ value: 'prompt', label: 'Prompts', href: '/laer?type=prompt' },
 ] as const;
 const viewCopy = {
 	article: { title: 'Artikler om AI.', description: 'Forklaringer og perspektiver, der gør udviklingen lettere at forstå.' },
-	guide: { title: 'Guides til AI i praksis.', description: 'Trin-for-trin-hjælp til konkrete opgaver og arbejdsgange.' },
+	guide: audience === 'work'
+		? { title: 'Guides til AI i praksis.', description: 'Trin-for-trin-hjælp til konkrete opgaver og arbejdsgange.' }
+		: { title: 'Guides til hverdagen.', description: 'Trin for trin, med prompts du kan kopiere.' },
 	news: { title: 'Nyheder & indsigt.', description: 'Udvalgte AI-nyheder med fokus på, hvad de betyder i praksis.' },
 	prompt: { title: audience === 'work' ? 'Prompts til arbejdet.' : 'Prompts til hverdagen.', description: 'Gennemprøvede skabeloner, du kan tilpasse til din egen situation.' },
 } as const;
 const selectedView = selectedType && selectedType in viewCopy
 	? viewCopy[selectedType as keyof typeof viewCopy]
-	: { title: 'Lær AI i praksis.', description: 'Ugens AI-nyheder og prompts på dansk.' };
+	: { title: 'Lær AI i praksis.', description: 'Ugens AI-nyheder og guides på dansk.' };
 const canonicalUrl = createCanonicalUrl(Astro.url, Astro.site ? new URL(Astro.site) : Astro.url);
 const itemList = createItemListSchema(
 	canonicalUrl,
