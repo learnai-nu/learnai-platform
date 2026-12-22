@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { buildFacet, fetchTools, label, labels, searchIndex, type Locale } from '../../lib/catalog';
 import { createCanonicalUrl, createItemListSchema } from '../../lib/seo/schema';
+import { audienceFromUrl } from '../../lib/content/audience';
 import { createServerSupabaseClient } from '../../lib/supabase/server';
 import { guideLinkForTool } from '../../lib/content/tool-guide-links';
 import '../../styles/catalog.css';
@@ -12,7 +13,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const supabase = createServerSupabaseClient(Astro.request, Astro.cookies);
-const { tools, error } = await fetchTools(supabase, locale);
+const { tools, error } = await fetchTools(supabase, locale, audienceFromUrl(Astro.url));
 
 const categoryLabels = labels(locale, 'toolCategory');
 const badgeLabels = labels(locale, 'toolBadge');
@@ -137,7 +138,7 @@ const itemList = createItemListSchema(
 		<div class="catalog-shell">
 			<div class="catalog-grid">
 				{sorted.map((tool) => {
-					const guideLink = locale === 'da' ? guideLinkForTool(tool.slug) : null;
+					const guideLink = locale === 'da' ? guideLinkForTool(tool.slug, audienceFromUrl(Astro.url)) : null;
 					return (
 					<article
 						class:list={['catalog-card', tool.featured && 'catalog-card-featured']}

@@ -22,7 +22,10 @@ export const POST: APIRoute = async ({ request, cookies }) => {
 		return redirectWithoutCache(adminStatusUrl('/admin/indhold', 'error'));
 	}
 
-	const parsed = contentFormSchema.safeParse(Object.fromEntries(formData));
+	const parsed = contentFormSchema.safeParse({
+		...Object.fromEntries(formData),
+		audience: formData.getAll('audience'),
+	});
 	if (!parsed.success) {
 		const fallbackId = formData.get('id');
 		const target =
@@ -36,6 +39,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
 	const payload = {
 		title: value.title,
 		slug: value.slug,
+		audience: value.audience,
 		type: value.type,
 		status: value.status,
 		excerpt: value.excerpt || null,

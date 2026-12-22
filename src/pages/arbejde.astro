@@ -1,0 +1,39 @@
+---
+import ThisWeek from '../components/marketing/ThisWeek.astro';
+import BlueOrbitLayout from '../layouts/BlueOrbitLayout.astro';
+import { WORK_AUDIENCE_ENABLED, withAudience } from '../lib/content/audience';
+
+export const prerender = false;
+
+// Middleware closes this route too; the page never renders while Work is closed.
+if (!WORK_AUDIENCE_ENABLED) return Astro.redirect('/', 302);
+
+const cards = [
+	{ mark: 'Se', title: 'Use cases', text: 'Eksempler på, hvordan AI løser konkrete arbejdsopgaver.', href: '/use-cases', cta: 'Se use cases' },
+	{ mark: 'Løs', title: 'Prompts', text: 'Skabeloner til analyser, møder, tekster og planer.', href: '/laer?type=prompt', cta: 'Find prompts' },
+	{ mark: 'Lær', title: 'Artikler & guides', text: 'Forklaringer og trin-for-trin-hjælp til AI på jobbet.', href: '/laer?type=knowledge', cta: 'Læs guides' },
+];
+---
+
+<BlueOrbitLayout title="AI til dit arbejde | LearnAI.nu" description="Use cases, prompts, guides og nyheder om AI på arbejdet." pageType="WebPage">
+	<section class="orbit-section" aria-labelledby="work-title">
+		<div class="orbit-section-heading">
+			<div>
+				<p class="orbit-section-kicker">AI til dit arbejde</p>
+				<h1 id="work-title">Få AI til at fungere på jobbet.</h1>
+			</div>
+			<p>Use cases, prompts, guides og ugens nyheder om AI på arbejdet.</p>
+		</div>
+		<div class="orbit-need-grid">
+			{cards.map((card) => (
+				<a class="orbit-need-card" href={withAudience(card.href, 'work')}>
+					<span class="need-top"><span class="need-mark">{card.mark}</span></span>
+					<h3>{card.title}</h3>
+					<p>{card.text}</p>
+					<strong>{card.cta} <b aria-hidden="true">→</b></strong>
+				</a>
+			))}
+		</div>
+	</section>
+	<ThisWeek />
+</BlueOrbitLayout>

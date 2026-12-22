@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { audienceFromUrl, withAudience } from '../../lib/content/audience';
 import { createCanonicalUrl, createItemListSchema } from '../../lib/seo/schema';
 import { createServerSupabaseClient } from '../../lib/supabase/server';
 import '../../styles/knowledge-index.css';
@@ -7,6 +8,7 @@ import '../../styles/knowledge-index.css';
 export const prerender = false;
 
 const supabase = createServerSupabaseClient(Astro.request, Astro.cookies);
+const audience = audienceFromUrl(Astro.url);
 const selectedType = Astro.url.searchParams.get('type');
 const searchQuery = Astro.url.searchParams.get('q')?.trim().slice(0, 120) ?? '';
 const supportedTypes = ['article', 'guide', 'news', 'prompt', 'tool'];
@@ -14,7 +16,8 @@ let contentQuery = supabase
 	.from('content_items')
 	.select('id,title,slug,type,excerpt,published_at,updated_at')
 	.eq('status', 'published')
-	.eq('locale', 'da');
+	.eq('locale', 'da')
+	.contains('audience', [audience]);
 
 if (!selectedType) contentQuery = contentQuery.in('type', ['article', 'guide', 'news']);
 else if (selectedType === 'knowledge') contentQuery = contentQuery.in('type', ['article', 'guide']);
@@ -39,7 +42,7 @@ const viewCopy = {
 	article: { title: 'Artikler om AI.', description: 'Forklaringer og perspektiver, der gør udviklingen lettere at forstå.' },
 	guide: { title: 'Guides til AI i praksis.', description: 'Trin-for-trin-hjælp til konkrete opgaver og arbejdsgange.' },
 	news: { title: 'Nyheder & indsigt.', description: 'Udvalgte AI-nyheder med fokus på, hvad de betyder i praksis.' },
-	prompt: { title: 'Prompts til hverdagen.', description: 'Gennemprøvede skabeloner, du kan tilpasse til din egen situation.' },
+	prompt: { title: audience === 'work' ? 'Prompts til arbejdet.' : 'Prompts til hverdagen.', description: 'Gennemprøvede skabeloner, du kan tilpasse til din egen situation.' },
 } as const;
 const selectedView = selectedType && selectedType in viewCopy
 	? viewCopy[selectedType as keyof typeof viewCopy]
@@ -76,7 +79,7 @@ const itemList = createItemListSchema(
 		<div class="shell knowledge-filter-inner">
 			<span class="knowledge-filter-label">Vis</span>
 			{filters.map((filter) => (
-				<a href={filter.href} aria-current={(selectedType ?? '') === filter.value ? 'page' : undefined}>
+				<a href={withAudience(filter.href, audience)} aria-current={(selectedType ?? '') === filter.value ? 'page' : undefined}>
 					{filter.label}
 				</a>
 			))}

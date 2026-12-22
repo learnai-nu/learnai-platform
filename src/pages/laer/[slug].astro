@@ -28,6 +28,7 @@ import { renderMarkdown } from '../../lib/content/markdown';
 import { selectRelatedContent } from '../../lib/content/related';
 import { toolSlugsForGuide } from '../../lib/content/tool-guide-links';
 import { contentPath, sourceKeyForLocale } from '../../lib/content/translations';
+import { audienceFromUrl, visibleAudiences } from '../../lib/content/audience';
 import { siteAuthor } from '../../lib/navigation/site-nav';
 import { parsePromptDefinition } from '../../lib/prompts/contracts';
 import { createArticleSchema, createCanonicalUrl, createFaqSchema, type SchemaNode } from '../../lib/seo/schema';
@@ -42,6 +43,7 @@ const { data: item, error } = await supabase
 	.eq('slug', Astro.params.slug)
 	.eq('locale', 'da')
 	.eq('status', 'published')
+	.overlaps('audience', visibleAudiences)
 	.maybeSingle();
 
 if (error || !item) return new Response('Indholdet blev ikke fundet.', { status: 404 });
@@ -205,6 +207,7 @@ const { data: candidates } = await supabase
 	.select('title,slug,type,excerpt,published_at,updated_at')
 	.eq('status', 'published')
 	.eq('locale', 'da')
+	.contains('audience', [audienceFromUrl(Astro.url)])
 	.in('type', ['article', 'guide', 'news'])
 	.order('published_at', { ascending: false })
 	.limit(40);
@@ -219,6 +222,7 @@ const { data: matchingTools } = preferredToolSlugs.length
 		.select('slug,name,tagline')
 		.eq('published', true)
 		.eq('locale', 'da')
+		.overlaps('audience', visibleAudiences)
 		.in('slug', preferredToolSlugs)
 	: { data: [] };
 const guideTools = preferredToolSlugs

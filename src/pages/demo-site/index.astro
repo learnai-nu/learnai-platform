@@ -1,13 +1,9 @@
 ---
-import HomeAuthor from '../../components/marketing/HomeAuthor.astro';
-import ThisWeek from '../../components/marketing/ThisWeek.astro';
-import HeroLearningPreview from '../../components/marketing/HeroLearningPreview.astro';
-import LearningModel from '../../components/marketing/LearningModel.astro';
-import OrbitButton from '../../components/ui/OrbitButton.astro';
+import EntranceChooser from '../../components/marketing/EntranceChooser.astro';
+import PrivateHome from '../../components/marketing/PrivateHome.astro';
 import BlueOrbitLayout from '../../layouts/BlueOrbitLayout.astro';
-import { ANALYTICS_EVENTS } from '../../lib/analytics/events';
+import { WORK_AUDIENCE_ENABLED } from '../../lib/content/audience';
 import { DEMO_COOKIE_NAME, isValidDemoCookie } from '../../lib/demo-site/access';
-import { freeCoursePath } from '../../lib/learning/free-course';
 
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'private, no-store, max-age=0');
@@ -19,30 +15,8 @@ const status = Astro.url.searchParams.get('status');
 
 {authorized ? (
 	<BlueOrbitLayout title="AI-guides, prompts og praktisk læring på dansk | LearnAI.nu" description="Privat demo af LearnAI.nu." pageType="WebPage">
-		<HeroLearningPreview />
-		<section class="orbit-final-cta demo-course-cta" aria-labelledby="demo-course-heading">
-			<div>
-				<p class="orbit-section-kicker">Gratis minikursus · cirka en time</p>
-				<h2 id="demo-course-heading">AI i praksis – din første AI-gevinst</h2>
-				<p class="demo-course-lead">Seks korte lektioner: få et brugbart resultat med det samme, byg en skabelon du kan genbruge, og brug AI sikkert.</p>
-			</div>
-			<OrbitButton href={`/demo-site${freeCoursePath()}`} size="large" arrow analyticsEvent={ANALYTICS_EVENTS.primaryCtaClicked} analyticsSource="home_course" analyticsDetail="free_course">Start kurset</OrbitButton>
-		</section>
-		<section class="orbit-final-cta demo-course-cta demo-course-soon" aria-labelledby="demo-course-soon-heading">
-			<div>
-				<p class="orbit-section-kicker">Nyt kursus</p>
-				<h2 id="demo-course-soon-heading">Claude-kursus</h2>
-				<p class="demo-course-lead">Lær at bruge Claude til dine egne projekter og hverdagens opgaver.</p>
-			</div>
-			<span class="demo-course-badge">Kommer snart</span>
-		</section>
-		<ThisWeek />
-		<LearningModel />
-		<HomeAuthor />
-		<section class="orbit-final-cta">
-			<div><p class="orbit-section-kicker">Dit næste skridt</p><h2>Tag én opgave med. Gå herfra med et bedre næste skridt.</h2></div>
-			<OrbitButton href="/laer?type=prompt" size="large" arrow analyticsEvent={ANALYTICS_EVENTS.primaryCtaClicked} analyticsSource="home_final" analyticsDetail="prompts">Find en prompt</OrbitButton>
-		</section>
+		{WORK_AUDIENCE_ENABLED && <EntranceChooser />}
+		<PrivateHome />
 	</BlueOrbitLayout>
 ) : (
 	<html lang="da">

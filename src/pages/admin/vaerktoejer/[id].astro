@@ -1,4 +1,5 @@
 ---
+import AudienceField from '../../../components/admin/AudienceField.astro';
 import AdminLayout from '../../../layouts/AdminLayout.astro';
 import { label, toolBadgeLabels, toolCategoryLabels } from '../../../lib/catalog';
 import { adminEmail, getAdminContext } from '../../../lib/auth/admin';
@@ -14,6 +15,7 @@ if (!context.role) return new Response('Du har ikke adgang til administrationen.
 
 interface ToolRow {
 	id: string;
+	audience: string[];
 	slug: string;
 	name: string;
 	tagline: string | null;
@@ -36,7 +38,7 @@ let item: ToolRow | null = null;
 if (!isNew) {
 	const result = await context.supabase
 		.from('tools')
-		.select('id,slug,name,tagline,description,icon_url,categories,badges,key_features,pricing_display,external_url,featured,published,locale,sort_order')
+		.select('id,audience,slug,name,tagline,description,icon_url,categories,badges,key_features,pricing_display,external_url,featured,published,locale,sort_order')
 		.eq('id', Astro.params.id)
 		.maybeSingle();
 	if (result.error || !result.data) return new Response('Værktøjet blev ikke fundet.', { status: 404 });
@@ -101,6 +103,7 @@ const lines = (values: unknown) => (Array.isArray(values) ? values.join('\n') : 
 				Beskrivelse
 				<textarea name="description" rows="5" maxlength="4000">{item?.description ?? ''}</textarea>
 			</label>
+			<AudienceField value={item?.audience} />
 			<fieldset class="field-wide admin-choice-group">
 				<legend>Kategorier</legend>
 				{categories.map((category) => (

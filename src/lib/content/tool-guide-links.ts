@@ -1,3 +1,5 @@
+import type { Audience } from './audience';
+
 export interface GuideLink {
 	title: string;
 	href: string;
@@ -26,15 +28,9 @@ const toolSlugsByGuide: Record<string, string[]> = {
 	'ai-guide-mus-samtaler': ['chatgpt', 'microsoft-copilot', 'claude-anthropic'],
 };
 
-/**
- * The guides are unpublished during the notice period (they are written for
- * professional use), so the tools catalogue links to none of them. Flip this
- * back when the guides are published again.
- */
-const GUIDES_PUBLISHED = false;
-
-export function guideLinkForTool(slug: string): GuideLink | null {
-	if (!GUIDES_PUBLISHED) return null;
+/** The guides are tagged Work, so only the work entrance links to them. */
+export function guideLinkForTool(slug: string, audience: Audience = 'private'): GuideLink | null {
+	if (audience !== 'work') return null;
 	return guideLinksByTool[slug] ?? null;
 }
 

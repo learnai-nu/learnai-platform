@@ -7,6 +7,7 @@
  * drawer whose first element is the person behind the site — trust before
  * navigation — followed by the same menu groups the desktop header uses.
  */
+import { audienceFromUrl } from '../../lib/content/audience';
 import { ANALYTICS_EVENTS } from '../../lib/analytics/events';
 import {
 	isNavGroupActive,
@@ -18,7 +19,7 @@ import {
 
 interface Props { locale?: 'da' | 'en'; }
 const { locale = 'da' } = Astro.props;
-const { dockItems, menuGroups, primaryCta } = navigationForLocale(locale);
+const { dockItems, menuGroups, primaryCta } = navigationForLocale(locale, audienceFromUrl(Astro.url));
 const isEnglish = locale === 'en';
 
 const activeState = {

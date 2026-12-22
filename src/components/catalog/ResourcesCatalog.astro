@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { buildFacet, fetchResources, label, labels, searchIndex, type Locale } from '../../lib/catalog';
 import { createCanonicalUrl, createItemListSchema } from '../../lib/seo/schema';
+import { audienceFromUrl } from '../../lib/content/audience';
 import { createServerSupabaseClient } from '../../lib/supabase/server';
 import '../../styles/catalog.css';
 
@@ -11,7 +12,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const supabase = createServerSupabaseClient(Astro.request, Astro.cookies);
-const { resources, error } = await fetchResources(supabase, locale);
+const { resources, error } = await fetchResources(supabase, locale, audienceFromUrl(Astro.url));
 
 const typeLabels = labels(locale, 'resourceType');
 const languageLabels = labels(locale, 'contentLanguage');

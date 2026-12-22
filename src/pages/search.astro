@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { visibleAudiences } from '../lib/content/audience';
 import { createServerSupabaseClient } from '../lib/supabase/server';
 import { createCanonicalUrl, createItemListSchema } from '../lib/seo/schema';
 import '../styles/catalog.css';
@@ -19,6 +20,7 @@ const [content, tools, useCases, resources, events] = query
 			.select('title,slug,type,excerpt')
 			.eq('status', 'published')
 			.or(`title.ilike.${pattern},excerpt.ilike.${pattern}`)
+			.overlaps('audience', visibleAudiences)
 			.limit(20),
 		supabase
 			.from('tools')
@@ -26,6 +28,7 @@ const [content, tools, useCases, resources, events] = query
 			.eq('locale', 'da')
 			.eq('published', true)
 			.or(`name.ilike.${pattern},tagline.ilike.${pattern},description.ilike.${pattern}`)
+			.overlaps('audience', visibleAudiences)
 			.limit(20),
 		supabase
 			.from('use_cases')
@@ -33,6 +36,7 @@ const [content, tools, useCases, resources, events] = query
 			.eq('locale', 'da')
 			.eq('published', true)
 			.or(`title.ilike.${pattern},problem_statement.ilike.${pattern},solution.ilike.${pattern}`)
+			.overlaps('audience', visibleAudiences)
 			.limit(20),
 		supabase
 			.from('resources')
@@ -40,6 +44,7 @@ const [content, tools, useCases, resources, events] = query
 			.eq('locale', 'da')
 			.eq('published', true)
 			.or(`title.ilike.${pattern},description.ilike.${pattern}`)
+			.overlaps('audience', visibleAudiences)
 			.limit(20),
 		supabase
 			.from('events')
@@ -47,6 +52,7 @@ const [content, tools, useCases, resources, events] = query
 			.eq('locale', 'da')
 			.eq('published', true)
 			.or(`title.ilike.${pattern},description.ilike.${pattern}`)
+			.overlaps('audience', visibleAudiences)
 			.limit(20),
 	])
 	: [];

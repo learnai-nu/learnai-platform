@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { navigationForLocale } from '../src/lib/navigation/site-nav';
 
 const homepage = readFileSync(new URL('../src/pages/demo-site/index.astro', import.meta.url), 'utf8');
+const privateHome = readFileSync(new URL('../src/components/marketing/PrivateHome.astro', import.meta.url), 'utf8');
 const layout = readFileSync(new URL('../src/layouts/BlueOrbitLayout.astro', import.meta.url), 'utf8');
 const siteLayout = readFileSync(new URL('../src/layouts/SiteLayout.astro', import.meta.url), 'utf8');
 const jsonLd = readFileSync(new URL('../src/components/seo/JsonLd.astro', import.meta.url), 'utf8');
@@ -27,8 +29,9 @@ const siteNav = readFileSync(new URL('../src/lib/navigation/site-nav.ts', import
 describe('LearnAI private demo homepage', () => {
 	it('uses the isolated component layout and core marketing components', () => {
 		expect(homepage).toContain('<BlueOrbitLayout');
-		expect(homepage).toContain('<HeroLearningPreview />');
-		expect(homepage).toContain('<LearningModel />');
+		expect(homepage).toContain('<PrivateHome />');
+		expect(privateHome).toContain('<HeroLearningPreview />');
+		expect(privateHome).toContain('<LearningModel />');
 		expect(homepage).not.toContain('FeaturedCourses');
 	});
 
@@ -37,7 +40,8 @@ describe('LearnAI private demo homepage', () => {
 		expect(siteNav).toContain("href: '/laer?type=news'");
 		// Only the free course may be linked; nothing aimed at professional use.
 		expect(siteNav).toContain("href: '/kurser/ai-i-praksis-dit-foerste-kursus'");
-		expect(siteNav).not.toMatch(/ai-for-ledere|ai-i-arbejdet|'\/mentor'|'\/use-cases'|'\/events'/);
+		const privateLinks = JSON.stringify([navigationForLocale('da'), navigationForLocale('en')]);
+		expect(privateLinks).not.toMatch(/ai-for-ledere|ai-i-arbejdet|\/mentor|\/use-cases|\/events|arbejde/);
 		expect(siteNav).toContain("href: '/laer?type=prompt'");
 		expect(siteNav).toContain("label: 'Find en prompt'");
 		expect(header).toContain("import {");

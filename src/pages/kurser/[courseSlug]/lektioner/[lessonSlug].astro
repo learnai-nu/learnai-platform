@@ -26,6 +26,7 @@ const { data: course, error: courseError } = await supabase
 	.select('id,title,slug,price_dkk')
 	.eq('slug', courseSlug)
 	.eq('status', 'published')
+	.contains('audience', ['private'])
 	.maybeSingle();
 
 if (courseError || !course || Number(course.price_dkk) !== 0) return new Response(null, { status: 404 });

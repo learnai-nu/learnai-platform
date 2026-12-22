@@ -46,6 +46,7 @@ describe('admin form validation', () => {
 		const result = contentFormSchema.safeParse({
 			id: '',
 			title: 'Ny guide',
+			audience: ['private'],
 			slug: 'Ny Guide',
 			type: 'guide',
 			status: 'draft',

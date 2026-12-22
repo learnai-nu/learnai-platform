@@ -19,7 +19,10 @@ export const POST: APIRoute = async ({ request, cookies }) => {
 	} catch {
 		return redirectWithoutCache(adminStatusUrl('/admin/kurser', 'error'));
 	}
-	const parsed = courseFormSchema.safeParse(Object.fromEntries(formData));
+	const parsed = courseFormSchema.safeParse({
+		...Object.fromEntries(formData),
+		audience: formData.getAll('audience'),
+	});
 	const fallbackId = formData.get('id');
 	const fallback = typeof fallbackId === 'string' && fallbackId ? `/admin/kurser/${fallbackId}` : '/admin/kurser/ny';
 	if (!parsed.success) return redirectWithoutCache(adminStatusUrl(fallback, 'error'));
@@ -28,6 +31,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
 	const payload = {
 		title: value.title,
 		slug: value.slug,
+		audience: value.audience,
 		status: value.status,
 		level: value.level,
 		description: value.description || null,

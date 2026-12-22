@@ -1,4 +1,5 @@
 ---
+import AudienceField from '../../../components/admin/AudienceField.astro';
 import AdminLayout from '../../../layouts/AdminLayout.astro';
 import { complexityLabels, departmentLabels, strategicValueLabels } from '../../../lib/catalog';
 import { adminEmail, getAdminContext } from '../../../lib/auth/admin';
@@ -14,6 +15,7 @@ if (!context.role) return new Response('Du har ikke adgang til administrationen.
 
 interface UseCaseRow {
 	id: string;
+	audience: string[];
 	slug: string;
 	title: string;
 	reference: string | null;
@@ -36,7 +38,7 @@ let item: UseCaseRow | null = null;
 if (!isNew) {
 	const result = await context.supabase
 		.from('use_cases')
-		.select('id,slug,title,reference,department,complexity,strategic_value,problem_statement,solution,business_benefits,recommended_tools,featured,published,locale,sort_order')
+		.select('id,audience,slug,title,reference,department,complexity,strategic_value,problem_statement,solution,business_benefits,recommended_tools,featured,published,locale,sort_order')
 		.eq('id', Astro.params.id)
 		.maybeSingle();
 	if (result.error || !result.data) return new Response('Use casen blev ikke fundet.', { status: 404 });
@@ -121,6 +123,7 @@ const options = (labels: Record<string, string>, current: unknown) =>
 				<input name="reference" maxlength="50" value={item?.reference ?? ''} />
 				<small>Valgfri kilde- eller nummerering, fx #12.</small>
 			</label>
+			<AudienceField value={item?.audience} />
 			<label class="field-wide">
 				Problem
 				<textarea name="problemStatement" rows="4" maxlength="4000" required>{item?.problem_statement ?? ''}</textarea>

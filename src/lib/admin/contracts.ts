@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { audiences } from '../content/audience';
 
 const optionalUuid = z.union([z.uuid(), z.literal('')]).optional();
 const slugSchema = z.string().trim().min(2).max(160).regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -6,8 +7,12 @@ const optionalText = (max: number) => z.string().trim().max(max).optional().defa
 const integerField = (minimum: number, maximum: number) =>
 	z.coerce.number().int().min(minimum).max(maximum);
 
+/** Missing audience is an error, never a silent default: it decides who can see the row. */
+const audienceField = z.array(z.enum(audiences)).min(1);
+
 export const contentFormSchema = z.object({
 	id: optionalUuid,
+	audience: audienceField,
 	title: z.string().trim().min(2).max(200),
 	slug: slugSchema,
 	type: z.enum(['article', 'guide', 'news', 'prompt', 'tool']),
@@ -20,6 +25,7 @@ export const contentFormSchema = z.object({
 
 export const courseFormSchema = z.object({
 	id: optionalUuid,
+	audience: audienceField,
 	title: z.string().trim().min(2).max(200),
 	slug: slugSchema,
 	status: z.enum(['draft', 'review', 'published', 'archived']),
@@ -112,6 +118,7 @@ const catalogLocale = z.enum(['da', 'en']).default('da');
 
 export const toolFormSchema = z.object({
 	id: optionalUuid,
+	audience: audienceField,
 	locale: catalogLocale,
 	slug: slugSchema,
 	name: z.string().trim().min(2).max(200),
@@ -130,6 +137,7 @@ export const toolFormSchema = z.object({
 
 export const useCaseFormSchema = z.object({
 	id: optionalUuid,
+	audience: audienceField,
 	locale: catalogLocale,
 	slug: slugSchema,
 	title: z.string().trim().min(2).max(200),
@@ -148,6 +156,7 @@ export const useCaseFormSchema = z.object({
 
 export const resourceFormSchema = z.object({
 	id: optionalUuid,
+	audience: audienceField,
 	locale: catalogLocale,
 	slug: slugSchema,
 	title: z.string().trim().min(2).max(200),
@@ -163,6 +172,7 @@ export const resourceFormSchema = z.object({
 
 export const eventFormSchema = z.object({
 	id: optionalUuid,
+	audience: audienceField,
 	locale: catalogLocale,
 	slug: slugSchema,
 	title: z.string().trim().min(2).max(200),

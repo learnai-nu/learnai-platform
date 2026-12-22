@@ -1,4 +1,5 @@
 ---
+import AudienceField from '../../../components/admin/AudienceField.astro';
 import AdminLayout from '../../../layouts/AdminLayout.astro';
 import { eventLocationLabels } from '../../../lib/catalog';
 import { adminEmail, getAdminContext } from '../../../lib/auth/admin';
@@ -14,6 +15,7 @@ if (!context.role) return new Response('Du har ikke adgang til administrationen.
 
 interface EventRow {
 	id: string;
+	audience: string[];
 	slug: string;
 	title: string;
 	description: string | null;
@@ -36,7 +38,7 @@ let item: EventRow | null = null;
 if (!isNew) {
 	const result = await context.supabase
 		.from('events')
-		.select('id,slug,title,description,event_date,time_start,time_end,location_type,location_name,registration_url,organizer,price,published,locale,sort_order')
+		.select('id,audience,slug,title,description,event_date,time_start,time_end,location_type,location_name,registration_url,organizer,price,published,locale,sort_order')
 		.eq('id', Astro.params.id)
 		.maybeSingle();
 	if (result.error || !result.data) return new Response('Eventet blev ikke fundet.', { status: 404 });
@@ -115,6 +117,7 @@ const dateValue = item ? new Date(item.event_date).toISOString().slice(0, 10) : 
 				Sted
 				<input name="locationName" maxlength="200" value={item?.location_name ?? ''} />
 			</label>
+			<AudienceField value={item?.audience} />
 			<label class="field-wide">
 				Beskrivelse
 				<textarea name="description" rows="5" maxlength="4000">{item?.description ?? ''}</textarea>
