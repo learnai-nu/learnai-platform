@@ -1,0 +1,20 @@
+---
+import { audienceLabels, audiences } from '../../lib/content/audience';
+
+interface Props {
+	/** Stored audience; new rows start as Work, which stays hidden from visitors. */
+	value?: string[] | null;
+}
+
+const selected = Astro.props.value?.length ? Astro.props.value : ['work'];
+---
+
+<fieldset class="field-wide admin-choice-group">
+	<legend>Målgruppe (vælg mindst én)</legend>
+	{audiences.map((audience) => (
+		<label class="admin-choice">
+			<input type="checkbox" name="audience" value={audience} checked={selected.includes(audience)} />
+			{audienceLabels[audience]}
+		</label>
+	))}
+</fieldset>

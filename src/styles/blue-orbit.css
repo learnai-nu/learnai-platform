@@ -676,6 +676,7 @@ body.blue-orbit {
 .orbit-section-heading { margin-bottom: 3rem; }
 
 .orbit-need-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.orbit-need-grid.entrance-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 .orbit-need-card {
 	display: flex;
 	min-height: 18rem;

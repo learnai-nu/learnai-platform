@@ -4,6 +4,7 @@
  * Read by /podcast and by the homepage's "Denne uge" section, so the week
  * number, audio file and the week's four reading tracks never drift apart.
  */
+import type { Audience } from '../content/audience';
 
 export interface EpisodeTopic {
 	label: string;
@@ -68,12 +69,10 @@ export function formatMinutes(seconds: number): string {
 	return `${Math.round(seconds / 60)} min.`;
 }
 
-/**
- * During the notice period the business and marketing tracks are not shown
- * (their articles are unpublished), so links to them are left out as well.
- */
-const NOTICE_PERIOD_HIDDEN_TRACKS = new Set(['business', 'marketing']);
+/** The business and marketing tracks belong to the work entrance only. */
+const WORK_ONLY_TRACKS = new Set(['business', 'marketing']);
 
-export function visibleTopics(topics: EpisodeTopic[]) {
-	return topics.filter((topic) => !NOTICE_PERIOD_HIDDEN_TRACKS.has(topic.label.trim().toLowerCase()));
+export function visibleTopics(topics: EpisodeTopic[], audience: Audience = 'private') {
+	if (audience === 'work') return topics;
+	return topics.filter((topic) => !WORK_ONLY_TRACKS.has(topic.label.trim().toLowerCase()));
 }

@@ -1,4 +1,5 @@
 ---
+import AudienceField from '../../../components/admin/AudienceField.astro';
 import AdminLayout from '../../../layouts/AdminLayout.astro';
 import { resourceTypeLabels } from '../../../lib/catalog';
 import { adminEmail, getAdminContext } from '../../../lib/auth/admin';
@@ -14,6 +15,7 @@ if (!context.role) return new Response('Du har ikke adgang til administrationen.
 
 interface ResourceRow {
 	id: string;
+	audience: string[];
 	slug: string;
 	title: string;
 	type: string;
@@ -33,7 +35,7 @@ let item: ResourceRow | null = null;
 if (!isNew) {
 	const result = await context.supabase
 		.from('resources')
-		.select('id,slug,title,type,url,description,rating,topics,content_language,published,locale,sort_order')
+		.select('id,audience,slug,title,type,url,description,rating,topics,content_language,published,locale,sort_order')
 		.eq('id', Astro.params.id)
 		.maybeSingle();
 	if (result.error || !result.data) return new Response('Ressourcen blev ikke fundet.', { status: 404 });
@@ -99,6 +101,7 @@ const lines = (values: unknown) => (Array.isArray(values) ? values.join('\n') : 
 				Link
 				<input name="url" type="url" required maxlength="500" value={item?.url ?? ''} />
 			</label>
+			<AudienceField value={item?.audience} />
 			<label class="field-wide">
 				Beskrivelse
 				<textarea name="description" rows="5" maxlength="4000">{item?.description ?? ''}</textarea>

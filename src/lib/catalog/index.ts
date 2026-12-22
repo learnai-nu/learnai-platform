@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import type { Audience } from '../content/audience';
 
 export type Locale = 'da' | 'en';
 
@@ -222,6 +223,7 @@ async function readCatalog(
 	table: string,
 	columns: string,
 	locale: Locale,
+	audience: Audience,
 	orderBy = 'sort_order',
 ) {
 	const { data, error } = await supabase
@@ -229,16 +231,18 @@ async function readCatalog(
 		.select(columns)
 		.eq('locale', locale)
 		.eq('published', true)
+		.contains('audience', [audience])
 		.order(orderBy, { ascending: true });
 	return { rows: (data ?? []) as unknown as Row[], error };
 }
 
-export async function fetchTools(supabase: SupabaseClient, locale: Locale = 'da') {
+export async function fetchTools(supabase: SupabaseClient, locale: Locale = 'da', audience: Audience = 'private') {
 	const { rows, error } = await readCatalog(
 		supabase,
 		'tools',
 		'slug,name,tagline,description,icon_url,categories,badges,key_features,pricing_display,external_url,featured',
 		locale,
+		audience,
 	);
 	const tools: Tool[] = rows.map((row) => ({
 		slug: text(row.slug),
@@ -256,12 +260,13 @@ export async function fetchTools(supabase: SupabaseClient, locale: Locale = 'da'
 	return { tools, error };
 }
 
-export async function fetchUseCases(supabase: SupabaseClient, locale: Locale = 'da') {
+export async function fetchUseCases(supabase: SupabaseClient, locale: Locale = 'da', audience: Audience = 'private') {
 	const { rows, error } = await readCatalog(
 		supabase,
 		'use_cases',
 		'slug,title,reference,department,complexity,strategic_value,problem_statement,solution,business_benefits,recommended_tools,featured',
 		locale,
+		audience,
 	);
 	const useCases: UseCase[] = rows.map((row) => ({
 		slug: text(row.slug),
@@ -279,12 +284,13 @@ export async function fetchUseCases(supabase: SupabaseClient, locale: Locale = '
 	return { useCases, error };
 }
 
-export async function fetchResources(supabase: SupabaseClient, locale: Locale = 'da') {
+export async function fetchResources(supabase: SupabaseClient, locale: Locale = 'da', audience: Audience = 'private') {
 	const { rows, error } = await readCatalog(
 		supabase,
 		'resources',
 		'slug,title,type,url,description,rating,topics,content_language',
 		locale,
+		audience,
 	);
 	const resources: Resource[] = rows.map((row) => ({
 		slug: text(row.slug),
@@ -299,12 +305,13 @@ export async function fetchResources(supabase: SupabaseClient, locale: Locale = 
 	return { resources, error };
 }
 
-export async function fetchEvents(supabase: SupabaseClient, locale: Locale = 'da') {
+export async function fetchEvents(supabase: SupabaseClient, locale: Locale = 'da', audience: Audience = 'private') {
 	const { rows, error } = await readCatalog(
 		supabase,
 		'events',
 		'slug,title,description,event_date,time_start,time_end,location_type,location_name,registration_url,organizer,price',
 		locale,
+		audience,
 		'event_date',
 	);
 	const events: CatalogEvent[] = rows.map((row) => ({

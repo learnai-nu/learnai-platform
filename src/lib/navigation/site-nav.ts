@@ -6,6 +6,8 @@
  * across every surface (which is what search engines reward).
  */
 
+import { withAudience, type Audience } from '../content/audience';
+
 export interface NavItem {
 	label: string;
 	description: string;
@@ -45,6 +47,31 @@ export const menuGroups: NavGroup[] = [
 			{ label: 'Gratis minikursus', description: 'AI i praksis på cirka en time', href: '/kurser/ai-i-praksis-dit-foerste-kursus', section: '/kurser' },
 			{ label: 'Prompts', description: 'Skabeloner, du kan bruge direkte', href: '/laer?type=prompt', section: '/laer', type: 'prompt' },
 			{ label: 'Værktøjer', description: 'Find AI-værktøjet til opgaven', href: '/tools', section: '/tools' },
+		],
+	},
+];
+
+/** Menu for the work entrance. Never rendered while Work is closed. */
+export const workMenuGroups: NavGroup[] = [
+	{
+		label: 'Nyheder',
+		heading: 'Hold dig opdateret',
+		intro: 'Ugens AI-nyheder — også business og marketing.',
+		items: [
+			{ label: 'Nyheder & indsigt', description: 'Det vigtigste fra AI-verdenen', href: '/laer?type=news', section: '/laer', type: 'news' },
+			{ label: 'Artikler & guides', description: 'Trin-for-trin og forklaringer', href: '/laer?type=knowledge', section: '/laer', type: 'knowledge' },
+			{ label: 'Podcast', description: 'Lyt til ugens AI-overblik', href: '/podcast', section: '/podcast' },
+			{ label: 'Events', description: 'Konferencer og meetups', href: '/events', section: '/events' },
+		],
+	},
+	{
+		label: 'Brug AI på arbejdet',
+		intro: 'Eksempler, prompts og værktøjer til konkrete arbejdsopgaver.',
+		items: [
+			{ label: 'Use cases', description: 'Se hvordan andre bruger AI', href: '/use-cases', section: '/use-cases' },
+			{ label: 'Prompts', description: 'Skabeloner, du kan bruge direkte', href: '/laer?type=prompt', section: '/laer', type: 'prompt' },
+			{ label: 'Værktøjer', description: 'Find AI-værktøjet til opgaven', href: '/tools', section: '/tools' },
+			{ label: 'Ressourcer', description: 'Podcasts, bøger og kanaler', href: '/resources', section: '/resources' },
 		],
 	},
 ];
@@ -111,7 +138,19 @@ export const englishDockItems: DockItem[] = [
 	{ label: 'Menu', icon: 'menu' },
 ];
 
-export function navigationForLocale(locale: 'da' | 'en' = 'da') {
+const workNavigation = {
+	menuGroups: workMenuGroups.map((group) => ({
+		...group,
+		items: group.items.map((item) => ({ ...item, href: item.href && withAudience(item.href, 'work') })),
+	})),
+	primaryCta: { label: primaryCta.label, href: withAudience(primaryCta.href, 'work') },
+	dockItems: dockItems.map((item) => item.icon === 'courses'
+		? { label: 'Use cases', icon: item.icon, href: '/use-cases', section: '/use-cases' }
+		: { ...item, href: item.href && withAudience(item.href, 'work') }),
+};
+
+export function navigationForLocale(locale: 'da' | 'en' = 'da', audience: Audience = 'private') {
+	if (locale === 'da' && audience === 'work') return workNavigation;
 	return locale === 'en'
 		? { menuGroups: englishMenuGroups, primaryCta: englishPrimaryCta, dockItems: englishDockItems }
 		: { menuGroups, primaryCta, dockItems };

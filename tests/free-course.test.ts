@@ -81,7 +81,7 @@ describe('lesson helpers', () => {
 });
 
 describe('demo front page', () => {
-	const demoHome = readFileSync(new URL('../src/pages/demo-site/index.astro', import.meta.url), 'utf8');
+	const demoHome = readFileSync(new URL('../src/components/marketing/PrivateHome.astro', import.meta.url), 'utf8');
 	const publicHome = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
 
 	it('links to the free course inside the private demo only', () => {
@@ -127,6 +127,8 @@ describe('notice period', () => {
 			'../src/components/marketing/HeroLearningPreview.astro',
 			'../src/components/marketing/LearningModel.astro',
 			'../src/pages/demo-site/index.astro',
+			'../src/components/marketing/PrivateHome.astro',
+			'../src/pages/privat.astro',
 			'../src/pages/om-mig.astro',
 			'../src/components/marketing/HomeAuthor.astro',
 		]) {

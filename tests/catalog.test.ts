@@ -54,6 +54,10 @@ function fakeSupabase(rows: unknown[], error: unknown = null) {
 			calls.columns = columns;
 			return builder;
 		},
+		contains(column: string, value: unknown) {
+			calls[column] = value;
+			return this;
+		},
 		eq(column: string, value: unknown) {
 			calls[column] = value;
 			return builder;
@@ -157,6 +161,7 @@ describe('catalog queries', () => {
 		expect(calls.locale).toBe('da');
 		expect(calls.published).toBe(true);
 		expect(calls.order).toEqual(['sort_order', { ascending: true }]);
+		expect(calls.audience).toEqual(['private']);
 		expect(tools[0]).toMatchObject({ slug: 'chatgpt', iconUrl: null, featured: true, keyFeatures: ['Custom GPTs'] });
 	});
 
@@ -239,7 +244,7 @@ describe('catalog helpers', () => {
 
 describe('catalog pages', () => {
 	it('links relevant tool cards back to published guides', () => {
-		expect(toolsPage).toContain('guideLinkForTool(tool.slug)');
+		expect(toolsPage).toContain('guideLinkForTool(tool.slug, audienceFromUrl(Astro.url))');
 		expect(toolsPage).toContain('catalog-guide-link');
 	});
 
@@ -288,6 +293,7 @@ describe('catalog pages', () => {
 
 describe('katalog-admin', () => {
 	const tool = {
+		audience: ['private'],
 		slug: 'nyt-vaerktoej',
 		name: 'Nyt værktøj',
 		description: 'Beskrivelse',
@@ -307,7 +313,7 @@ describe('katalog-admin', () => {
 	});
 
 	it('defaults optional tool fields instead of failing', () => {
-		const parsed = toolFormSchema.parse({ slug: 'x-y', name: 'Xy', sortOrder: '0' });
+		const parsed = toolFormSchema.parse({ audience: ['private'], slug: 'x-y', name: 'Xy', sortOrder: '0' });
 		expect(parsed).toMatchObject({ categories: [], badges: [], keyFeatures: [], featured: 'false', iconUrl: '' });
 	});
 
@@ -318,6 +324,7 @@ describe('katalog-admin', () => {
 
 	it('validates the enum columns on use cases', () => {
 		const base = {
+			audience: ['work'],
 			slug: 'ai-support',
 			title: 'AI i support',
 			department: 'operations',
@@ -333,7 +340,7 @@ describe('katalog-admin', () => {
 	});
 
 	it('keeps an empty rating empty and bounds the scale', () => {
-		const base = { slug: 'prompt', title: 'Prompt', type: 'podcast', url: 'https://example.com', sortOrder: '0' };
+		const base = { audience: ['private'], slug: 'prompt', title: 'Prompt', type: 'podcast', url: 'https://example.com', sortOrder: '0' };
 		expect(resourceFormSchema.parse(base).rating).toBe('');
 		expect(resourceFormSchema.parse({ ...base, rating: '4.7' }).rating).toBe(4.7);
 		expect(resourceFormSchema.safeParse({ ...base, rating: '9' }).success).toBe(false);
@@ -405,7 +412,8 @@ describe('engelsk katalog og events', () => {
 
 	it('asks Supabase for the requested language', async () => {
 		const { client, calls } = fakeSupabase([]);
-		await fetchEvents(client, 'en');
+		await fetchEvents(client, 'en', 'work');
+		expect(calls.audience).toEqual(['work']);
 		expect(calls.table).toBe('events');
 		expect(calls.locale).toBe('en');
 		expect(calls.published).toBe(true);
@@ -425,6 +433,7 @@ describe('engelsk katalog og events', () => {
 
 	it('validates the event form and requires a real date', () => {
 		const base = {
+			audience: ['work'],
 			slug: 'ai-konference',
 			title: 'AI-konference',
 			eventDate: '2026-11-01',
@@ -439,10 +448,11 @@ describe('engelsk katalog og events', () => {
 	});
 
 	it('lets editors pick the language on every catalogue form', () => {
-		expect(resourceFormSchema.parse({ slug: 'x-y', title: 'Xy', type: 'bog', url: 'https://example.com', sortOrder: '0' }).locale).toBe('da');
+		expect(resourceFormSchema.parse({ audience: ['private'], slug: 'x-y', title: 'Xy', type: 'bog', url: 'https://example.com', sortOrder: '0' }).locale).toBe('da');
 		for (const section of ['vaerktoejer', 'use-cases', 'ressourcer', 'events']) {
 			const page = readFileSync(new URL(`../src/pages/admin/${section}/[id].astro`, import.meta.url), 'utf8');
 			expect(page).toContain('<select name="locale">');
+			expect(page).toContain('<AudienceField value={item?.audience} />');
 		}
 	});
 });

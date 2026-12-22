@@ -184,6 +184,7 @@ function makeItem(category, locale, markdown, fileName) {
 		language_pair_key: `learnai-weekly:${year}:${week}:${category.key}`,
 	};
 	return {
+		categoryKey: category.key,
 		sourceKey: `learnai-weekly:${year}:${week}:${locale}:${category.key}`,
 		slug,
 		title,
@@ -204,18 +205,24 @@ for (const category of includedCategories) {
 	}
 }
 
+// Business and marketing belong to the work entrance only; the rest is shown in both.
+function audienceSql(item) {
+	return NOTICE_PERIOD_SKIPPED_CATEGORIES.has(item.categoryKey) ? "array['work']" : "array['private','work']";
+}
+
 const values = items.map((item) => `(
   'news'::content_type, 'draft'::content_status, ${sqlString(item.title)}, ${sqlString(item.slug)},
   ${sqlString(item.excerpt)}, ${jsonSql(item.body)}, ${sqlString(item.coverImageUrl)},
   ${sqlString(item.title)}, ${sqlString(item.excerpt)}, null, ${sqlString(item.locale)},
-  ${sqlString(item.sourceKey)}, ${jsonSql(item.sourceMetadata)}
+  ${sqlString(item.sourceKey)}, ${jsonSql(item.sourceMetadata)},
+  ${audienceSql(item)}
 )`).join(',\n');
 
 const sourceKeys = items.map((item) => sqlString(item.sourceKey)).join(', ');
 const draftSql = `begin;
 insert into public.content_items (
   type, status, title, slug, excerpt, body, cover_image_url,
-  seo_title, seo_description, published_at, locale, source_key, source_metadata
+  seo_title, seo_description, published_at, locale, source_key, source_metadata, audience
 )
 values
 ${values}
@@ -232,6 +239,7 @@ set type = excluded.type,
     published_at = null,
     locale = excluded.locale,
     source_metadata = excluded.source_metadata,
+    audience = excluded.audience,
     updated_at = now();
 
 do $$

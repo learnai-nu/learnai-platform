@@ -2,6 +2,7 @@
 import OrbitBrand from '../ui/OrbitBrand.astro';
 import HeaderAccount from './HeaderAccount.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import { audienceFromUrl } from '../../lib/content/audience';
 import { ANALYTICS_EVENTS } from '../../lib/analytics/events';
 import {
 	isNavGroupActive,
@@ -17,7 +18,7 @@ interface Props {
 }
 
 const { locale = 'da', alternates = [] } = Astro.props;
-const { menuGroups, primaryCta } = navigationForLocale(locale);
+const { menuGroups, primaryCta } = navigationForLocale(locale, audienceFromUrl(Astro.url));
 const isEnglish = locale === 'en';
 
 const activeState = { pathname: Astro.url.pathname, currentType: Astro.url.searchParams.get('type') };

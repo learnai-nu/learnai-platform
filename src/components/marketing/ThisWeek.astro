@@ -8,10 +8,12 @@
  * fallback (and still drives the podcast card).
  */
 import OrbitButton from '../ui/OrbitButton.astro';
+import { audienceFromUrl } from '../../lib/content/audience';
 import { summariseLatestWeek, trackCountWord, type WeeklyNewsRow } from '../../lib/content/weekly-news';
 import { formatMinutes, latestEpisode as episode, visibleTopics } from '../../lib/podcast/latest-episode';
 import { createServerSupabaseClient } from '../../lib/supabase/server';
 
+const audience = audienceFromUrl(Astro.url);
 let digest = null;
 try {
 	const supabase = createServerSupabaseClient(Astro.request, Astro.cookies);
@@ -21,6 +23,7 @@ try {
 		.eq('type', 'news')
 		.eq('status', 'published')
 		.eq('locale', 'da')
+		.contains('audience', [audience])
 		.like('source_key', 'learnai-weekly:%')
 		.order('published_at', { ascending: false })
 		.limit(20);
@@ -34,7 +37,7 @@ const useDatabase = Boolean(
 );
 const week = useDatabase && digest ? digest.week : episode.week;
 const period = (useDatabase ? digest?.period : null) ?? (week === episode.week ? episode.period : null);
-const topics = useDatabase && digest ? digest.topics : visibleTopics(episode.topics);
+const topics = useDatabase && digest ? digest.topics : visibleTopics(episode.topics, audience);
 const headline = week === episode.week ? episode.headline : 'Ugens vigtigste AI-nyt';
 ---
 

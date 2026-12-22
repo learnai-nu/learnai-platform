@@ -1,4 +1,5 @@
 ---
+import AudienceField from '../../../components/admin/AudienceField.astro';
 import AdminLayout from '../../../layouts/AdminLayout.astro';
 import { bodyToEditorText } from '../../../lib/admin/content';
 import { adminEmail, getAdminContext } from '../../../lib/auth/admin';
@@ -15,6 +16,7 @@ if (!context.role) return new Response('Du har ikke adgang til administrationen.
 const isNew = Astro.params.id === 'ny';
 let item: {
 	id: string;
+	audience: string[];
 	title: string;
 	slug: string;
 	type: 'article' | 'guide' | 'news' | 'prompt' | 'tool';
@@ -28,7 +30,7 @@ let item: {
 if (!isNew) {
 	const result = await context.supabase
 		.from('content_items')
-		.select('id,title,slug,type,status,excerpt,body,seo_title,seo_description')
+		.select('id,audience,title,slug,type,status,excerpt,body,seo_title,seo_description')
 		.eq('id', Astro.params.id)
 		.maybeSingle();
 	if (result.error || !result.data) return new Response('Indholdet blev ikke fundet.', { status: 404 });
@@ -92,6 +94,7 @@ const status = Astro.url.searchParams.get('status');
 					<option value="archived" selected={item?.status === 'archived'}>Arkiveret</option>
 				</select>
 			</label>
+			<AudienceField value={item?.audience} />
 			<label class="field-wide">
 				Kort resumé
 				<textarea name="excerpt" rows="3" maxlength="600">{item?.excerpt ?? ''}</textarea>

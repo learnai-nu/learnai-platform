@@ -1,0 +1,35 @@
+---
+/** Front page of the private entrance: the demo home and /privat both render it. */
+import HeroLearningPreview from './HeroLearningPreview.astro';
+import HomeAuthor from './HomeAuthor.astro';
+import LearningModel from './LearningModel.astro';
+import ThisWeek from './ThisWeek.astro';
+import OrbitButton from '../ui/OrbitButton.astro';
+import { ANALYTICS_EVENTS } from '../../lib/analytics/events';
+import { freeCoursePath } from '../../lib/learning/free-course';
+---
+
+<HeroLearningPreview />
+<section class="orbit-final-cta demo-course-cta" aria-labelledby="demo-course-heading">
+	<div>
+		<p class="orbit-section-kicker">Gratis minikursus · cirka en time</p>
+		<h2 id="demo-course-heading">AI i praksis – din første AI-gevinst</h2>
+		<p class="demo-course-lead">Seks korte lektioner: få et brugbart resultat med det samme, byg en skabelon du kan genbruge, og brug AI sikkert.</p>
+	</div>
+	<OrbitButton href={`/demo-site${freeCoursePath()}`} size="large" arrow analyticsEvent={ANALYTICS_EVENTS.primaryCtaClicked} analyticsSource="home_course" analyticsDetail="free_course">Start kurset</OrbitButton>
+</section>
+<section class="orbit-final-cta demo-course-cta demo-course-soon" aria-labelledby="demo-course-soon-heading">
+	<div>
+		<p class="orbit-section-kicker">Nyt kursus</p>
+		<h2 id="demo-course-soon-heading">Claude-kursus</h2>
+		<p class="demo-course-lead">Lær at bruge Claude til dine egne projekter og hverdagens opgaver.</p>
+	</div>
+	<span class="demo-course-badge">Kommer snart</span>
+</section>
+<ThisWeek />
+<LearningModel />
+<HomeAuthor />
+<section class="orbit-final-cta">
+	<div><p class="orbit-section-kicker">Dit næste skridt</p><h2>Tag én opgave med. Gå herfra med et bedre næste skridt.</h2></div>
+	<OrbitButton href="/laer?type=prompt" size="large" arrow analyticsEvent={ANALYTICS_EVENTS.primaryCtaClicked} analyticsSource="home_final" analyticsDetail="prompts">Find en prompt</OrbitButton>
+</section>

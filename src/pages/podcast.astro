@@ -1,6 +1,7 @@
 ---
 import ArticleAudioPlayer from '../components/article/ArticleAudioPlayer.astro';
 import BlueOrbitLayout from '../layouts/BlueOrbitLayout.astro';
+import { audienceFromUrl } from '../lib/content/audience';
 import { latestEpisode, visibleTopics } from '../lib/podcast/latest-episode';
 import type { SchemaNode } from '../lib/seo/schema';
 import '../styles/podcast.css';
@@ -8,7 +9,7 @@ import '../styles/podcast.css';
 export const prerender = false;
 
 const episode = latestEpisode;
-const episodeTopics = visibleTopics(latestEpisode.topics);
+const episodeTopics = visibleTopics(latestEpisode.topics, audienceFromUrl(Astro.url));
 const durationMinutes = Math.floor(episode.durationSeconds / 60);
 const durationSeconds = Math.round(episode.durationSeconds % 60).toString().padStart(2, '0');
 
